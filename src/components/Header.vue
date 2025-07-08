@@ -1,5 +1,6 @@
 <template>
-  <div class="header">
+  <div class="fixed-header">
+  <div class="header" >
     <div class="logo">
       <img src="/images/logo.png" alt="湖北睿才">
     </div>
@@ -14,6 +15,7 @@
         <li><router-link :to="{ name: 'contact' }">联系我们</router-link></li>
       </ul>
     </div>
+  </div>
   </div>
 </template>
 
@@ -83,5 +85,16 @@ export default {
 
 .nav ul li a:hover {
   color: #d32f2f ;
+}
+
+.fixed-header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: #fff; /* 建议加背景色，避免内容滚动时透明 */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 可选，增加阴影效果 */
+  height: 80px; /* 这里的高度要和实际导航栏高度一致 */
 }
 </style>
