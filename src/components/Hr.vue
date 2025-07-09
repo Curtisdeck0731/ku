@@ -1,10 +1,10 @@
 <template>
-  <div>这是e-HR页面</div>
+  <div>这是Hr咨询页面</div>
 </template>
 
 <script>
 export default {
-  name: 'Ehr'
+  name: 'Hr'
 }
 </script>
 

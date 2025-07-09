@@ -1,5 +1,5 @@
 <template>
-  <div>这是联系我们页面</div>
+  <div>这是睿才劳务页面</div>
 </template>
 
 <script>
