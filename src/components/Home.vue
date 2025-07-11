@@ -20,32 +20,32 @@
         <h2 class="section-title">我们的服务</h2>
         <div class="row">
           <div class="service-card col col-md-6 col-xs-12">
-            <div class="card">
+            <router-link :to="{ name: 'service' }" class="card">
               <div class="icon"><i class="fas fa-search"></i></div>
               <h3>人才招聘</h3>
               <p>精准匹配企业需求，为您筛选最合适的人才，提升招聘效率</p>
-            </div>
+            </router-link>
           </div>
           <div class="service-card col col-md-6 col-xs-12">
-            <div class="card">
+            <router-link :to="{ name: 'hr' }" class="card">
               <div class="icon"><i class="fas fa-users"></i></div>
               <h3>HR咨询</h3>
               <p>提供专业HR管理咨询，优化企业人力资源结构，提升管理效率</p>
-            </div>
+            </router-link>
           </div>
           <div class="service-card col col-md-6 col-xs-12">
-            <div class="card">
+            <router-link :to="{ name: 'service' }" class="card">
               <div class="icon"><i class="fas fa-handshake"></i></div>
               <h3>劳务派遣</h3>
               <p>为企业提供灵活用工解决方案，减轻HR管理压力，降低用工成本</p>
-            </div>
+            </router-link>
           </div>
           <div class="service-card col col-md-6 col-xs-12">
-            <div class="card">
+            <router-link :to="{ name: 'ehrIntro' }" class="card">
               <div class="icon"><i class="fas fa-robot"></i></div>
               <h3>数智e-HR系统</h3>
               <p>结合人力资源管理变革，打造数智化HR管理平台，实现人力资源数字化转型</p>
-            </div>
+            </router-link>
           </div>
         </div>
       </div>
@@ -175,7 +175,8 @@ export default {
 /* 横幅区域 */
 .banner {
   height: 600px;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1920x600');
+  /* background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1920x600'); */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/banner1.jpg');
   background-size: cover;
   background-position: center;
   color: white;
@@ -257,34 +258,38 @@ export default {
   margin-bottom: 30px;
 }
 
-.card {
+.service-card .card {
   background-color: white;
   border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   padding: 30px;
+  margin-bottom: 30px;
   text-align: center;
+  transition: all 0.3s ease;
   height: 100%;
-  transition: transform 0.3s, box-shadow 0.3s;
+  display: block;
+  text-decoration: none;
+  color: inherit;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.service-card .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
-.card .icon {
+.service-card .icon {
   font-size: 40px;
   color: #1890ff;
   margin-bottom: 20px;
 }
 
-.card h3 {
+.service-card h3 {
+  font-size: 24px;
   margin-bottom: 15px;
-  font-size: 22px;
   color: #333;
 }
 
-.card p {
+.service-card p {
   color: #666;
   line-height: 1.6;
 }
