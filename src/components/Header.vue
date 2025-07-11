@@ -51,7 +51,7 @@
               </div>
             </transition>
           </li>
-          <li><router-link :to="{ name: 'contact' }">睿才劳务</router-link></li>
+          <li><router-link :to="{ name: 'contact' }">猎头劳务</router-link></li>
           <li><router-link :to="{ name: 'ai' }">睿才AI</router-link></li>
           <li class="dropdown" 
               @mouseenter="showAboutDropdown = true" 
@@ -141,8 +141,8 @@ export default {
   },
   computed: {
     isRecruitmentActive() {
-      // 检查当前路由是否为"我要求职"或"我要招人"
-      return this.$route.name === 'service' || this.$route.name === 'hire';
+      // 检查当前路由是否与招聘相关
+      return ['service', 'hire', 'jobSeek', 'jobList', 'jobDetail'].includes(this.$route.name);
     },
     isAboutActive() {
       // 检查当前路由是否为关于睿才相关页面

@@ -1,8 +1,7 @@
-import { createWebHashHistory, createRouter } from 'vue-router'
+import { createWebHistory, createRouter } from 'vue-router'
 
 import Home from '../components/Home.vue'
 import Service from '../components/Service.vue'
-import About from '../components/About.vue'
 import Hr from '../components/Hr.vue'
 import Ai from '../components/Ai.vue'
 import EhrIntro from '../components/EhrIntro.vue'
@@ -11,11 +10,13 @@ import Hire from '../components/Hire.vue'
 import AboutIntro from '../components/AboutIntro.vue'
 import News from '../components/News.vue'
 import ContactUs from '../components/ContactUs.vue'
+import JobSeek from '../components/JobSeek.vue'
+import JobList from '../components/JobList.vue'
+import JobDetail from '../components/JobDetail.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
   { path: '/service', name: 'service', component: Service },
-  { path: '/about', name: 'about', component: About },
   { path: '/hr', name: 'hr', component: Hr },
   { path: '/ai', name: 'ai', component: Ai },
   { path: '/ehr-intro', name: 'ehrIntro', component: EhrIntro },
@@ -24,10 +25,13 @@ const routes = [
   { path: '/about-intro', name: 'aboutIntro', component: AboutIntro },
   { path: '/news', name: 'news', component: News },
   { path: '/contact-us', name: 'contactUs', component: ContactUs },
+  { path: '/job-seek', name: 'jobSeek', component: JobSeek },
+  { path: '/job-list', name: 'jobList', component: JobList },
+  { path: '/job-detail/:id', name: 'jobDetail', component: JobDetail },
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes,
 })
 
