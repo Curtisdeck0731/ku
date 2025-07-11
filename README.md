@@ -1,5 +1,29 @@
-# Vue 3 + Vite
+# 睿才人力资源服务平台
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+睿才是一个专业的企业人力资源管理一站式服务平台，旨在为企业和求职者提供高效、便捷的人力资源解决方案。
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## 项目简介
+
+睿才平台整合了人才招聘、HR咨询、劳务外包等全方位人力资源服务，为企业提供专业的人力资源管理支持，同时为求职者提供优质的就业机会。平台基于现代化的技术架构，提供流畅的用户体验和高效的业务流程。
+
+## 功能特点
+
+### 企业端
+- **人才招聘**：发布职位信息，管理招聘流程
+- **HR咨询**：提供专业HR管理咨询，优化企业人力资源结构
+- **劳务派遣**：灵活用工解决方案，降低企业用工成本
+- **数智e-HR系统**：数字化HR管理平台，实现人力资源数字化转型
+
+### 求职者端
+- **职位浏览与申请**：查看最新职位信息，在线提交简历
+- **简历管理**：维护个人简历，跟踪申请状态
+- **求职攻略**：提供简历优化、面试技巧等职业发展建议
+
+## 技术栈
+
+- **前端框架**：Vue 3
+- **构建工具**：Vite
+- **路由管理**：Vue Router
+- **样式处理**：CSS/SCSS
+- **响应式设计**：适配各种设备屏幕
+
