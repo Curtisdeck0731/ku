@@ -1,11 +1,39 @@
 <template>
   <div class="about-intro">
+    <!-- 轮播图组件 -->
+    <div class="banner-carousel">
+      <div class="carousel-container" ref="carouselContainer">
+        <div 
+          class="carousel-item"
+          v-for="(image, index) in bannerImages"
+          :key="index"
+          :class="{ active: currentSlide === index }"
+        >
+          <img :src="image.src" :alt="image.alt" />
+        </div>
+        
+        <!-- 左右点击区域 -->
+        <div class="carousel-click-left" @click="prevSlide"></div>
+        <div class="carousel-click-right" @click="nextSlide"></div>
+        
+        <!-- 只保留指示器 -->
+        <div class="carousel-indicators">
+          <span
+            v-for="(image, index) in bannerImages" 
+            :key="index" 
+            :class="{ active: currentSlide === index }"
+            @click="goToSlide(index)"
+          ></span>
+        </div>
+      </div>
+    </div>
+    
     <div class="container">
       <h1>睿才简介</h1>
       <div class="content">
-        <p>睿才是一家致力于提供全方位人力资源服务的企业，成立以来，我们始终秉持"专业、高效、创新"的理念，为众多企业提供优质的人力资源解决方案。</p>
+        <p>湖北睿才是一家专业的人力资源服务公司，与湖北省中小企业商会、湖北省职业经理人协会、荆门市新的社会阶层人士联谊会、荆门市人力资源管理师协会，佛山森普咨询（精益生产）深度合作，拥有经验丰富的国家高级企业人力资源管理师、高级企业管理咨询师、高级培训讲师、精益生产导师及优秀的职业经理人和HRD管理团队。</p>
+        <p>睿才是一家致力于提供全方位人力资源服务的专业机构，成立以来始终秉持"专业、高效、创新"的理念，为众多企业提供优质的人力资源解决方案。</p>
         <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
-        <p>睿才拥有一支经验丰富、专业素养高的团队，我们深入理解各行业人才需求，能够精准匹配企业与人才，实现双赢。</p>
       </div>
       
       <div class="company-info">
@@ -34,34 +62,45 @@
       <div class="history">
         <h2>发展历程</h2>
         <div class="timeline">
-          <!-- <div class="timeline-item">
-            <div class="year">2015</div>
+          <div class="timeline-item">
+            <div class="year">2020</div>
             <div class="event">
               <h4>公司成立</h4>
-              <p>睿才人力资源服务有限公司正式成立，开始提供基础人力资源服务。</p>
+              <p>湖北睿才于2020年在清河万达成立，当年即与格林美、东方海外物流等大型企业签订合作协议。</p>
             </div>
           </div>
           <div class="timeline-item">
-            <div class="year">2017</div>
+            <div class="year">2021</div>
             <div class="event">
-              <h4>业务扩展</h4>
-              <p>拓展业务范围，增加HR管理咨询服务，客户数量突破100家。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="year">2019</div>
-            <div class="event">
-              <h4>技术升级</h4>
-              <p>推出e-HR系统，开始向数字化人力资源服务转型，提升服务效率。</p>
+              <h4>分公司成立</h4>
+              <p>湖北睿才东宝分公司在东宝人力资源产业园招商成立，与航特装备、永创鑫、诗尼曼等企业提供服务。</p>
             </div>
           </div>
           <div class="timeline-item">
             <div class="year">2022</div>
             <div class="event">
-              <h4>AI赋能</h4>
-              <p>引入AI技术，推出智能招聘解决方案，实现人才精准匹配。</p>
+              <h4>襄阳公司成立</h4>
+              <p>湖北睿才襄阳公司在襄阳南漳成立，抢占襄阳地区市场，发掘南漳县富余人力，计划与襄阳比亚迪达成服务合作。</p>
             </div>
-          </div> -->
+          </div>
+          <div class="timeline-item">
+            <div class="year">2023</div>
+            <div class="event">
+              <h4>零工驿站项目</h4>
+              <p>湖北睿才东宝区零工驿站开始运营发掘区域零散劳动力解决零工就业，更好的服务企业。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cooperation">
+        <h2>合作伙伴</h2>
+        <div class="partners">
+          <div class="partner-item">湖北省中小企业商会</div>
+          <div class="partner-item">湖北省职业经理人协会</div>
+          <div class="partner-item">荆门市新的社会阶层人士联谊会</div>
+          <div class="partner-item">荆门市人力资源管理师协会</div>
+          <div class="partner-item">佛山森普咨询（精益生产）</div>
         </div>
       </div>
     </div>
@@ -70,13 +109,179 @@
 
 <script>
 export default {
-  name: 'AboutIntro'
+  name: 'AboutIntro',
+  data() {
+    return {
+      timelineAnimated: false,
+      currentSlide: 0,
+      autoplayInterval: null,
+      bannerImages: [
+        { src: '/images/banner/ruicaidoor.jpg', alt: '睿才门店' },
+        { src: '/images/banner/hr.jpg', alt: '人力资源服务' },
+        { src: '/images/banner/jiechu.jpg', alt: '优秀人才' }
+      ]
+    }
+  },
+  mounted() {
+    this.initAnimation();
+    this.startAutoplay();
+    window.addEventListener('scroll', this.handleScroll);
+    
+    // 初始检查
+    this.$nextTick(() => {
+      this.handleScroll();
+    });
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll);
+    clearInterval(this.autoplayInterval);
+  },
+  methods: {
+    // 轮播图方法
+    startAutoplay() {
+      this.autoplayInterval = setInterval(() => {
+        this.nextSlide();
+      }, 5000); // 每5秒切换一次
+    },
+    nextSlide() {
+      this.currentSlide = (this.currentSlide + 1) % this.bannerImages.length;
+    },
+    prevSlide() {
+      this.currentSlide = (this.currentSlide - 1 + this.bannerImages.length) % this.bannerImages.length;
+    },
+    goToSlide(index) {
+      this.currentSlide = index;
+    },
+    
+    // 时间线动画方法（保留原有方法）
+    initAnimation() {
+      // 初始化时间线项目，默认隐藏
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      timelineItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px)';
+      });
+    },
+    handleScroll() {
+      // 如果已经执行过动画，则不再触发
+      if (this.timelineAnimated) return;
+      
+      // 检测发展历程标题是否进入视口
+      const historySection = document.querySelector('.history h2');
+      if (!historySection) return;
+      
+      const rect = historySection.getBoundingClientRect();
+      const isVisible = rect.top <= window.innerHeight * 0.8;
+      
+      if (isVisible) {
+        this.timelineAnimated = true; // 标记为已执行动画
+        this.animateTimeline();
+      }
+    },
+    animateTimeline() {
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      
+      timelineItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, 200 + index * 200); // 减少初始延迟和项目之间的间隔
+      });
+    }
+  }
 }
 </script>
 
 <style scoped>
+/* 轮播图样式 */
+.banner-carousel {
+  width: 100%;
+  margin-bottom: 40px; /* 减少轮播图与内容之间的间距 */
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 650px; /* 从500px增加到650px */
+  overflow: hidden;
+}
+
+.carousel-item {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-item.active {
+  opacity: 1;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 左右点击区域 */
+.carousel-click-left,
+.carousel-click-right {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 30%;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.carousel-click-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-click-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-click-left:hover,
+.carousel-click-right:hover {
+  opacity: 0.8;
+}
+
+/* 指示器放在底部中央 */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 3;
+}
+
+.carousel-indicators span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-indicators span.active {
+  background-color: white;
+}
+
+/* 原有样式保持不变 */
 .about-intro {
-  padding: 80px 0;
+  padding: 0 0 80px 0; /* 修改上内边距为0，保留下内边距 */
 }
 
 .about-intro h1 {
@@ -149,8 +354,13 @@ export default {
   color: #666;
 }
 
-/* 发展历程 */
-.history h2 {
+/* 合作伙伴 */
+.cooperation {
+  margin-top: 80px;
+  margin-bottom: 80px;
+}
+
+.cooperation h2 {
   text-align: center;
   margin-bottom: 50px;
   font-size: 28px;
@@ -158,7 +368,7 @@ export default {
   position: relative;
 }
 
-.history h2:after {
+.cooperation h2:after {
   content: '';
   position: absolute;
   bottom: -15px;
@@ -169,10 +379,56 @@ export default {
   background-color: #1890ff;
 }
 
-.timeline {
-  position: relative;
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
   max-width: 800px;
   margin: 0 auto;
+}
+
+.partner-item {
+  background-color: #f0f6ff;
+  padding: 15px 25px;
+  border-radius: 6px;
+  color: #1890ff;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(24,144,255,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.partner-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(24,144,255,0.2);
+}
+
+/* 发展历程 */
+.history h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: 32px;
+  color: #333;
+  position: relative;
+  font-weight: 700;
+}
+
+.history h2:after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: #1890ff;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
 }
 
 .timeline:before {
@@ -180,15 +436,16 @@ export default {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 120px;
-  width: 2px;
-  background-color: #e9ecef;
+  left: 180px;
+  width: 1px;
+  background-color: #e0e0e0;
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 160px;
-  margin-bottom: 50px;
+  padding-left: 180px;
+  margin-bottom: 70px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .timeline-item:last-child {
@@ -198,39 +455,45 @@ export default {
 .timeline-item .year {
   position: absolute;
   left: 0;
-  width: 100px;
+  width: 160px;
   text-align: right;
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 32px;
+  font-weight: 700;
   color: #1890ff;
+  line-height: 1.2;
 }
 
 .timeline-item .event {
   position: relative;
+  padding-left: 60px;
+  max-width: 800px;
 }
 
 .timeline-item .event:before {
   content: '';
   position: absolute;
-  left: -50px;
-  top: 5px;
-  width: 16px;
-  height: 16px;
+  left: -10px;
+  top: 10px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background-color: #1890ff;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px #1890ff;
+  box-shadow: 0 0 0 1px #1890ff;
+  z-index: 1;
 }
 
 .timeline-item .event h4 {
-  margin-bottom: 10px;
-  font-size: 20px;
+  margin-bottom: 12px;
+  font-size: 24px;
   color: #333;
+  font-weight: 600;
 }
 
 .timeline-item .event p {
   color: #666;
-  line-height: 1.6;
+  line-height: 1.8;
+  font-size: 16px;
 }
 
 /* 响应式样式 */
@@ -249,8 +512,7 @@ export default {
   }
   
   .history h2 {
-    font-size: 26px;
-    margin-bottom: 40px;
+    font-size: 30px;
   }
 }
 
@@ -264,7 +526,7 @@ export default {
   }
   
   .timeline:before {
-    left: 80px;
+    left: 100px;
   }
   
   .timeline-item {
@@ -272,12 +534,16 @@ export default {
   }
   
   .timeline-item .year {
-    width: 60px;
-    font-size: 20px;
+    width: 90px;
+    font-size: 24px;
+  }
+  
+  .timeline-item .event {
+    padding-left: 30px;
   }
   
   .timeline-item .event:before {
-    left: -30px;
+    left: -10px;
   }
 }
 
@@ -297,29 +563,20 @@ export default {
   }
   
   .timeline:before {
-    left: 30px;
-  }
-  
-  .timeline-item {
-    padding-left: 70px;
-    margin-bottom: 40px;
-  }
-  
-  .timeline-item .year {
-    width: auto;
-    text-align: left;
-    font-size: 18px;
-    top: -30px;
     left: 70px;
   }
   
-  .timeline-item .event:before {
-    left: -30px;
-    top: -25px;
+  .timeline-item {
+    padding-left: 90px;
+  }
+  
+  .timeline-item .year {
+    width: 60px;
+    font-size: 20px;
   }
   
   .timeline-item .event h4 {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 </style> 

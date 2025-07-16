@@ -15,7 +15,7 @@
     </div>
 
     <!-- 服务介绍区域 -->
-    <div class="services section">
+    <div class="services section" ref="serviceSection" :class="{ 'fade-in-up': isVisible }">
       <div class="container">
         <h2 class="section-title">我们的服务</h2>
         <div class="row">
@@ -57,7 +57,7 @@
         <div class="row">
           <div class="about-content col col-md-6 col-xs-12">
             <h2>关于睿才</h2>
-            <p>睿才是一家致力于提供全方位人力资源服务的专业机构，成立以来始终秉持"专业、高效、创新"的理念，为众多企业提供优质的人力资源解决方案。</p>
+            <p>湖北睿才是一家秉持"专业、高效、创新"理念的人力资源服务公司，与省市多家权威机构深度合作，拥有高级人力资源管理师和专业顾问团队，致力于为企业提供全方位的人力资源解决方案。</p>
             <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
             <router-link :to="{ name: 'aboutIntro' }" class="btn outline">了解更多</router-link>
           </div>
@@ -73,8 +73,8 @@
       <div class="container">
         <h2 class="section-title">合作客户</h2>
         <div class="client-logos">
-          <div class="client-logo" v-for="i in 6" :key="i">
-            <div class="logo-placeholder">Client {{ i }}</div>
+          <div class="client-logo" v-for="logo in customerLogos" :key="logo.name">
+            <img :src="logo.path" :alt="logo.name" class="customer-logo-img">
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@
               <div class="icon"><i class="fas fa-envelope"></i></div>
               <div class="text">
                 <h4>电子邮箱</h4>
-                <p>18672661888@ruicai.com</p>
+                <p>18672661888@rchrbp.com</p>
               </div>
             </div>
           </div>
@@ -138,8 +138,59 @@
 </template>
 
 <script>
+import { ref, onMounted, onUnmounted } from 'vue';
+
 export default {
-  name: 'Home'
+  name: 'Home',
+  setup() {
+    const serviceSection = ref(null);
+    const isVisible = ref(false);
+    let observer = null;
+    
+    // 客户logo数据
+    const customerLogos = [
+      { name: '长城', path: '/images/customer/changcheng.png' },
+      { name: '联想', path: '/images/customer/lenovo.png' },
+      { name: '天猫', path: '/images/customer/tianmao.png' },
+      { name: '五菱', path: '/images/customer/wuling.png' },
+      { name: '百威', path: '/images/customer/baiwei.png' },
+      { name: '格林美', path: '/images/customer/gelinmei.png' },
+      { name: '国华', path: '/images/customer/guohua.png' },
+      { name: '亨特', path: '/images/customer/hangte.png' },
+      { name: '科顺', path: '/images/customer/keshun.png' },
+      { name: '凌轮', path: '/images/customer/linglong.png' },
+      { name: '零食', path: '/images/customer/lingshi.png' },
+      { name: '麦麦', path: '/images/customer/maimai.png' },
+      { name: '农谷', path: '/images/customer/nonggu.png' },
+      { name: '士尼曼', path: '/images/customer/shiniman.png' },
+      { name: '亚丹', path: '/images/customer/yadan.png' },
+      { name: '依照', path: '/images/customer/yiliao.png' },
+      { name: '伊仕利', path: '/images/customer/yishili.png' },
+      { name: '永创新', path: '/images/customer/yongchuangxin.png' },
+      { name: '中贺', path: '/images/customer/zhonghe.png' }
+    ];
+
+    onMounted(() => {
+      observer = new window.IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            isVisible.value = true;
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      if (serviceSection.value) {
+        observer.observe(serviceSection.value);
+      }
+    });
+
+    onUnmounted(() => {
+      if (observer) observer.disconnect();
+    });
+
+    return { serviceSection, isVisible, customerLogos };
+  }
 }
 </script>
 
@@ -330,6 +381,7 @@ export default {
 /* 客户区域 */
 .clients {
   background-color: #f8f9fa;
+  padding: 60px 0;
 }
 
 .client-logos {
@@ -337,11 +389,32 @@ export default {
   flex-wrap: wrap;
   justify-content: center;
   gap: 30px;
+  margin-top: 40px;
 }
 
 .client-logo {
-  width: calc(16.666% - 30px);
+  width: calc(20% - 30px);
   min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.client-logo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.customer-logo-img {
+  max-width: 100%;
+  max-height: 60px;
+  object-fit: contain;
 }
 
 .logo-placeholder {
@@ -507,5 +580,16 @@ export default {
   .section-title {
     font-size: 24px;
   }
+}
+
+.fade-in-up {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.8s, transform 0.8s;
+}
+.services.section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s, transform 0.8s;
 }
 </style>

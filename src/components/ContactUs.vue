@@ -8,11 +8,11 @@
       </div>
       <div class="info-item">
         <h3>联系电话</h3>
-        <p>021-12345678</p>
+        <p>18572661888</p>
       </div>
       <div class="info-item">
         <h3>电子邮箱</h3>
-        <p>contact@ruicai.com</p>
+        <p>@ruicai.com</p>
       </div>
     </div>
     <div class="contact-form">

@@ -449,36 +449,6 @@
         </div>
       </section>
       
-      <!-- 成功案例部分 -->
-      <section class="case-section">
-        <h2>成功案例</h2>
-        <div class="case-slider">
-          <div class="case-item">
-            <h3>某科技公司组织架构优化</h3>
-            <p class="case-company">行业：互联网科技</p>
-            <p class="case-challenge">挑战：随着业务快速扩张，原有组织架构已不能支撑业务发展需求，部门职责不清，沟通效率低下。</p>
-            <p class="case-solution">解决方案：通过对业务流程梳理和组织诊断，重新设计了扁平化的矩阵式组织架构，明确各部门职责和协作机制。</p>
-            <p class="case-result">成效：组织效能提升30%，决策流程优化，内部沟通更加顺畅，为业务快速发展提供了有力支撑。</p>
-          </div>
-          
-          <div class="case-item">
-            <h3>某制造企业绩效管理体系改造</h3>
-            <p class="case-company">行业：制造业</p>
-            <p class="case-challenge">挑战：传统绩效考核流于形式，难以发挥激励作用，员工积极性不高。</p>
-            <p class="case-solution">解决方案：构建了以OKR为核心的绩效管理体系，注重过程管理和结果导向相结合，增加即时反馈机制。</p>
-            <p class="case-result">成效：员工参与度提高50%，绩效改进明显，管理层与员工之间形成良性沟通，企业整体业绩提升20%。</p>
-          </div>
-          
-          <div class="case-item">
-            <h3>某集团公司人才培养体系构建</h3>
-            <p class="case-company">行业：综合集团</p>
-            <p class="case-challenge">挑战：集团快速发展，中高层管理人才短缺，内部晋升通道不畅，人才梯队建设薄弱。</p>
-            <p class="case-solution">解决方案：搭建了多层级人才培养体系，包括新员工培训、专业人才培养和管理人才发展三大模块，并建立了内部讲师队伍。</p>
-            <p class="case-result">成效：内部人才供给率提升40%，关键岗位人才储备充足，员工满意度提高25%，人才流失率降低15%。</p>
-          </div>
-        </div>
-      </section>
-      
       <!-- 创新项目介绍部分 -->
       <section class="innovation-section">
         <div class="section-header">
@@ -1091,64 +1061,7 @@ h2::after {
   pointer-events: none;
 }
 
-/* 成功案例样式 */
-.case-slider {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 30px;
-}
 
-.case-item {
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
-  transition: transform 0.3s ease;
-}
-
-.case-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.case-item h3 {
-  color: #333;
-  margin-top: 0;
-  margin-bottom: 15px;
-  font-size: 1.4rem;
-  font-weight: 600;
-}
-
-.case-company {
-  color: #1890ff;
-  font-weight: 500;
-  margin-bottom: 20px;
-  font-size: 1.1rem;
-}
-
-.case-challenge, .case-solution, .case-result {
-  margin-bottom: 15px;
-  line-height: 1.6;
-  color: #444;
-}
-
-.case-challenge::before, .case-solution::before, .case-result::before {
-  font-weight: bold;
-  color: #333;
-}
-
-.case-challenge::before {
-  content: "挑战: ";
-}
-
-.case-solution::before {
-  content: "解决方案: ";
-}
-
-.case-result::before {
-  content: "成效: ";
-}
 
 /* 联系表单样式 */
 .contact-section h2 {
