@@ -116,9 +116,10 @@ export default {
 .footer-info-row {
   display: flex;
   gap: 48px;
-  margin-bottom: 18px;
+  margin-bottom: 32px;
+  margin-top: 32px;
   font-size: 15px;
-  color: #fff;
+  color: #aaa;
   flex-wrap: wrap;
 }
 .footer-right {
@@ -129,6 +130,7 @@ export default {
   justify-content: center;
   height: 100%;
   margin-left: 40px;
+  margin-top: 50px;
 }
 .footer-qr {
   width: 140px;
