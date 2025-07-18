@@ -19,28 +19,62 @@
       <h2>在线留言</h2>
       <div class="form-group">
         <label>您的姓名</label>
-        <input type="text" placeholder="请输入您的姓名" />
+        <input type="text" placeholder="请输入您的姓名" v-model="contactName" />
       </div>
       <div class="form-group">
         <label>联系电话</label>
-        <input type="text" placeholder="请输入您的联系电话" />
+        <input type="text" placeholder="请输入您的联系电话" v-model="contactPhone" />
       </div>
       <div class="form-group">
         <label>电子邮箱</label>
-        <input type="email" placeholder="请输入您的电子邮箱" />
+        <input type="email" placeholder="请输入您的电子邮箱" v-model="contactEmail" />
       </div>
       <div class="form-group">
         <label>留言内容</label>
-        <textarea placeholder="请输入您的留言内容"></textarea>
+        <textarea placeholder="请输入您的留言内容" v-model="contactMessage"></textarea>
       </div>
-      <button class="submit-btn">提交</button>
+      <button class="submit-btn" @click="handleSubmitMessage">提交</button>
     </div>
+    <MessagePopup
+      title="功能开发中"
+      message="功能还未完善，敬请期待！"
+      v-model:visible="messagePopupVisible"
+    />
   </div>
 </template>
 
 <script>
+import { ref } from 'vue';
+import MessagePopup from './MessagePopup.vue';
+
 export default {
-  name: 'ContactUs'
+  name: 'ContactUs',
+  components: { MessagePopup },
+  setup() {
+    const contactName = ref('');
+    const contactPhone = ref('');
+    const contactEmail = ref('');
+    const contactMessage = ref('');
+    const messagePopupVisible = ref(false);
+
+    const handleSubmitMessage = (e) => {
+      e.preventDefault();
+      messagePopupVisible.value = true;
+      contactName.value = '';
+      contactPhone.value = '';
+      contactEmail.value = '';
+      contactMessage.value = '';
+    };
+
+    return {
+      contactName,
+      contactPhone,
+      contactEmail,
+      contactMessage,
+      messagePopupVisible,
+      handleSubmitMessage
+    };
+  }
 }
 </script>
 

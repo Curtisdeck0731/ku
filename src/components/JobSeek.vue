@@ -1,165 +1,168 @@
 <template>
   <div class="job-seek-container">
-    <div class="seek-header">
-      <h1>我要应聘</h1>
-      <p>提交您的简历，开启职业新旅程</p>
-    </div>
+    <div class="main-content">
+      <div class="seek-header">
+        <h1>我要应聘</h1>
+        <p>提交您的简历，开启职业新旅程</p>
+      </div>
 
-    <div class="seek-content">
-      <!-- 简历上传部分 -->
-      <div class="section resume-section">
-        <h2>个人简历提交</h2>
-        <div class="resume-form">
-          <div class="form-group">
-            <label for="fullname">姓名 <span class="required">*</span></label>
-            <input type="text" id="fullname" v-model="resumeData.fullname" placeholder="请输入您的姓名">
-          </div>
-          
-          <div class="form-row">
+      <div class="seek-content">
+        <!-- 简历上传部分 -->
+        <div class="section resume-section">
+          <h2>个人简历提交</h2>
+          <div class="resume-form">
             <div class="form-group">
-              <label for="gender">性别</label>
-              <select id="gender" v-model="resumeData.gender">
+              <label for="fullname">姓名 <span class="required">*</span></label>
+              <input type="text" id="fullname" v-model="resumeData.fullname" placeholder="请输入您的姓名">
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gender">性别</label>
+                <select id="gender" v-model="resumeData.gender">
+                  <option value="">请选择</option>
+                  <option value="male">男</option>
+                  <option value="female">女</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="age">年龄</label>
+                <input type="number" id="age" v-model="resumeData.age" placeholder="请输入年龄">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">联系电话 <span class="required">*</span></label>
+              <input type="tel" id="phone" v-model="resumeData.phone" placeholder="请输入联系电话">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">电子邮箱 <span class="required">*</span></label>
+              <input type="email" id="email" v-model="resumeData.email" placeholder="请输入电子邮箱">
+            </div>
+            
+            <div class="form-group">
+              <label for="education">最高学历</label>
+              <select id="education" v-model="resumeData.education">
                 <option value="">请选择</option>
-                <option value="male">男</option>
-                <option value="female">女</option>
+                <option value="高中">高中</option>
+                <option value="大专">大专</option>
+                <option value="本科">本科</option>
+                <option value="硕士">硕士</option>
+                <option value="博士">博士</option>
               </select>
             </div>
             
             <div class="form-group">
-              <label for="age">年龄</label>
-              <input type="number" id="age" v-model="resumeData.age" placeholder="请输入年龄">
+              <label for="experience">工作经验</label>
+              <select id="experience" v-model="resumeData.experience">
+                <option value="">请选择</option>
+                <option value="应届毕业生">应届毕业生</option>
+                <option value="1年以下">1年以下</option>
+                <option value="1-3年">1-3年</option>
+                <option value="3-5年">3-5年</option>
+                <option value="5-10年">5-10年</option>
+                <option value="10年以上">10年以上</option>
+              </select>
             </div>
-          </div>
-          
-          <div class="form-group">
-            <label for="phone">联系电话 <span class="required">*</span></label>
-            <input type="tel" id="phone" v-model="resumeData.phone" placeholder="请输入联系电话">
-          </div>
-          
-          <div class="form-group">
-            <label for="email">电子邮箱 <span class="required">*</span></label>
-            <input type="email" id="email" v-model="resumeData.email" placeholder="请输入电子邮箱">
-          </div>
-          
-          <div class="form-group">
-            <label for="education">最高学历</label>
-            <select id="education" v-model="resumeData.education">
-              <option value="">请选择</option>
-              <option value="高中">高中</option>
-              <option value="大专">大专</option>
-              <option value="本科">本科</option>
-              <option value="硕士">硕士</option>
-              <option value="博士">博士</option>
-            </select>
-          </div>
-          
-          <div class="form-group">
-            <label for="experience">工作经验</label>
-            <select id="experience" v-model="resumeData.experience">
-              <option value="">请选择</option>
-              <option value="应届毕业生">应届毕业生</option>
-              <option value="1年以下">1年以下</option>
-              <option value="1-3年">1-3年</option>
-              <option value="3-5年">3-5年</option>
-              <option value="5-10年">5-10年</option>
-              <option value="10年以上">10年以上</option>
-            </select>
-          </div>
-          
-          <div class="form-group">
-            <label for="expectedPosition">期望职位 <span class="required">*</span></label>
-            <input type="text" id="expectedPosition" v-model="resumeData.expectedPosition" placeholder="请输入期望职位">
-          </div>
-          
-          <div class="form-group">
-            <label for="expectedSalary">期望薪资</label>
-            <select id="expectedSalary" v-model="resumeData.expectedSalary">
-              <option value="">请选择</option>
-              <option value="面议">面议</option>
-              <option value="3k-5k">3k-5k</option>
-              <option value="5k-10k">5k-10k</option>
-              <option value="10k-15k">10k-15k</option>
-              <option value="15k-20k">15k-20k</option>
-              <option value="20k-30k">20k-30k</option>
-              <option value="30k以上">30k以上</option>
-            </select>
-          </div>
-          
-          <div class="form-group">
-            <label for="selfIntro">自我介绍</label>
-            <textarea id="selfIntro" v-model="resumeData.selfIntro" rows="4" placeholder="请简单介绍自己的技能、经验和优势"></textarea>
-          </div>
-          
-          <div class="form-group file-upload">
-            <label>简历附件</label>
-            <div class="upload-box" @click="triggerFileUpload">
-              <input type="file" ref="fileInput" @change="handleFileUpload" accept=".pdf,.doc,.docx" style="display: none">
-              <i class="upload-icon">📄</i>
-              <p v-if="!resumeData.file">点击上传简历文件 (PDF, Word)</p>
-              <p v-else>已选择: {{ resumeData.fileName }}</p>
+            
+            <div class="form-group">
+              <label for="expectedPosition">期望职位 <span class="required">*</span></label>
+              <input type="text" id="expectedPosition" v-model="resumeData.expectedPosition" placeholder="请输入期望职位">
             </div>
-          </div>
-          
-          <button type="submit" class="submit-btn" @click.prevent="submitResume">提交简历</button>
-        </div>
-      </div>
-
-      <!-- 职位推荐部分 -->
-      <div class="section job-recommendations">
-        <h2>推荐职位</h2>
-        <div class="job-list">
-          <div v-for="job in recommendedJobs" :key="job.id" class="job-card">
-            <div class="job-info">
-              <h3>{{ job.title }}</h3>
-              <p class="company">{{ job.company }}</p>
-              <div class="job-tags">
-                <span>{{ job.location }}</span>
-                <span>{{ job.experience }}</span>
-                <span>{{ job.education }}</span>
+            
+            <div class="form-group">
+              <label for="expectedSalary">期望薪资</label>
+              <select id="expectedSalary" v-model="resumeData.expectedSalary">
+                <option value="">请选择</option>
+                <option value="面议">面议</option>
+                <option value="3k-5k">3k-5k</option>
+                <option value="5k-10k">5k-10k</option>
+                <option value="10k-15k">10k-15k</option>
+                <option value="15k-20k">15k-20k</option>
+                <option value="20k-30k">20k-30k</option>
+                <option value="30k以上">30k以上</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="selfIntro">自我介绍</label>
+              <textarea id="selfIntro" v-model="resumeData.selfIntro" rows="4" placeholder="请简单介绍自己的技能、经验和优势"></textarea>
+            </div>
+            
+            <div class="form-group file-upload">
+              <label>简历附件</label>
+              <div class="upload-box" @click="triggerFileUpload">
+                <input type="file" ref="fileInput" @change="handleFileUpload" accept=".pdf,.doc,.docx" style="display: none">
+                <i class="upload-icon">📄</i>
+                <p v-if="!resumeData.file">点击上传简历文件 (PDF, Word)</p>
+                <p v-else>已选择: {{ resumeData.fileName }}</p>
               </div>
             </div>
-            <div class="job-salary">
-              <strong>{{ job.salary }}</strong>
+            
+            <button type="submit" class="submit-btn" @click.prevent="submitResume">提交简历</button>
+          </div>
+        </div>
+
+        <!-- 职位推荐部分 -->
+        <div class="section job-recommendations">
+          <h2>推荐职位</h2>
+          <div class="job-list">
+            <div v-for="job in recommendedJobs" :key="job.id" class="job-card">
+              <div class="job-info">
+                <h3>{{ job.title }}</h3>
+                <p class="company">{{ job.company }}</p>
+                <div class="job-tags">
+                  <span>{{ job.location }}</span>
+                  <span>{{ job.experience }}</span>
+                  <span>{{ job.education }}</span>
+                </div>
+              </div>
+              <div class="job-salary">
+                <strong>{{ job.salary }}</strong>
+              </div>
+            </div>
+          </div>
+          <div class="view-more">
+            <router-link to="/job-list" class="view-more-btn">查看更多职位</router-link>
+          </div>
+        </div>
+
+        <!-- 求职指南部分 -->
+        <div class="section career-guide">
+          <h2>求职攻略</h2>
+          <div class="guide-cards">
+            <div class="guide-card">
+              <div class="guide-icon">📝</div>
+              <h3>简历优化指南</h3>
+              <p>学习如何制作一份脱颖而出的简历，提高面试机会</p>
+            </div>
+            <div class="guide-card">
+              <div class="guide-icon">🤝</div>
+              <h3>面试技巧</h3>
+              <p>掌握面试中的常见问题和回答技巧，增加成功率</p>
+            </div>
+            <div class="guide-card">
+              <div class="guide-icon">💼</div>
+              <h3>职场发展</h3>
+              <p>了解不同行业的发展路径和晋升机会，规划职业生涯</p>
             </div>
           </div>
         </div>
-        <div class="view-more">
-          <router-link to="/job-list" class="view-more-btn">查看更多职位</router-link>
-        </div>
       </div>
-
-      <!-- 求职指南部分 -->
-      <div class="section career-guide">
-        <h2>求职攻略</h2>
-        <div class="guide-cards">
-          <div class="guide-card">
-            <div class="guide-icon">📝</div>
-            <h3>简历优化指南</h3>
-            <p>学习如何制作一份脱颖而出的简历，提高面试机会</p>
-          </div>
-          <div class="guide-card">
-            <div class="guide-icon">🤝</div>
-            <h3>面试技巧</h3>
-            <p>掌握面试中的常见问题和回答技巧，增加成功率</p>
-          </div>
-          <div class="guide-card">
-            <div class="guide-icon">💼</div>
-            <h3>职场发展</h3>
-            <p>了解不同行业的发展路径和晋升机会，规划职业生涯</p>
-          </div>
+      
+      <!-- 提交成功弹窗 -->
+      <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
+        <div class="modal-content" @click.stop>
+          <div class="success-icon">✓</div>
+          <h3>简历提交成功！</h3>
+          <p>我们会尽快审核您的简历，如有合适职位会尽快与您联系</p>
+          <button @click="showSuccessModal = false">确定</button>
         </div>
       </div>
     </div>
-    
-    <!-- 提交成功弹窗 -->
-    <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
-      <div class="modal-content" @click.stop>
-        <div class="success-icon">✓</div>
-        <h3>简历提交成功！</h3>
-        <p>我们会尽快审核您的简历，如有合适职位会尽快与您联系</p>
-        <button @click="showSuccessModal = false">确定</button>
-      </div>
-    </div>
+    <Footer />
   </div>
 </template>
 

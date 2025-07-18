@@ -1,116 +1,118 @@
 <template>
   <div class="headhunt-page">
-    <!-- 顶部横幅 -->
-    <div class="banner">
-      <div class="container">
-        <div class="banner-content">
-          <h1>猎头服务</h1>
-          <p>为企业精准寻访中高端人才，助力企业腾飞</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 服务简介 -->
-    <div class="section intro-section">
-      <div class="container">
-        <h2 class="section-title">什么是猎头服务？</h2>
-        <p class="intro-text">
-          湖北睿才人力资源公司猎头服务，专注于为企业精准寻访中高端管理、技术及稀缺人才。我们拥有专业的顾问团队和丰富的行业资源，致力于为企业解决高端人才招聘难题，提升企业核心竞争力。
-        </p>
-      </div>
-    </div>
-
-    <!-- 服务流程 -->
-    <div class="section process-section">
-      <div class="container">
-        <h2 class="section-title">服务流程</h2>
-        <div class="process-steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-title">需求沟通</div>
-            <div class="step-desc">与企业深入沟通，明确岗位需求与人才画像</div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-title">定向寻访</div>
-            <div class="step-desc">依托行业资源，定向挖掘、筛选优质候选人</div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-title">专业评估</div>
-            <div class="step-desc">多维度评估候选人，确保人岗匹配</div>
-          </div>
-          <div class="step">
-            <div class="step-num">4</div>
-            <div class="step-title">推荐面试</div>
-            <div class="step-desc">推荐合适人选，协助企业高效面试</div>
-          </div>
-          <div class="step">
-            <div class="step-num">5</div>
-            <div class="step-title">入职跟进</div>
-            <div class="step-desc">候选人入职后持续跟进，助力顺利融入</div>
+    <div class="main-content">
+      <!-- 顶部横幅 -->
+      <div class="banner">
+        <div class="container">
+          <div class="banner-content">
+            <h1>猎头服务</h1>
+            <p>为企业精准寻访中高端人才，助力企业腾飞</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 我们的优势 -->
-    <div class="section advantage-section">
-      <div class="container">
-        <h2 class="section-title">我们的优势</h2>
-        <div class="advantages">
-          <div class="advantage-item">
-            <div class="icon">🎯</div>
-            <h3>精准高效</h3>
-            <p>深度理解企业需求，精准匹配高端人才，推荐速度快</p>
-          </div>
-          <div class="advantage-item">
-            <div class="icon">🤝</div>
-            <h3>专业团队</h3>
-            <p>资深猎头顾问，丰富行业经验，服务流程规范</p>
-          </div>
-          <div class="advantage-item">
-            <div class="icon">🔒</div>
-            <h3>信息保密</h3>
-            <p>严格保护企业与候选人信息安全，合作更安心</p>
-          </div>
-          <div class="advantage-item">
-            <div class="icon">🌐</div>
-            <h3>资源广泛</h3>
-            <p>覆盖多行业中高端人才库，满足多样化招聘需求</p>
+      <!-- 服务简介 -->
+      <div class="section intro-section">
+        <div class="container">
+          <h2 class="section-title">什么是猎头服务？</h2>
+          <p class="intro-text">
+            湖北睿才人力资源公司猎头服务，专注于为企业精准寻访中高端管理、技术及稀缺人才。我们拥有专业的顾问团队和丰富的行业资源，致力于为企业解决高端人才招聘难题，提升企业核心竞争力。
+          </p>
+        </div>
+      </div>
+
+      <!-- 服务流程 -->
+      <div class="section process-section">
+        <div class="container">
+          <h2 class="section-title">服务流程</h2>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-title">需求沟通</div>
+              <div class="step-desc">与企业深入沟通，明确岗位需求与人才画像</div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-title">定向寻访</div>
+              <div class="step-desc">依托行业资源，定向挖掘、筛选优质候选人</div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-title">专业评估</div>
+              <div class="step-desc">多维度评估候选人，确保人岗匹配</div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-title">推荐面试</div>
+              <div class="step-desc">推荐合适人选，协助企业高效面试</div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-title">入职跟进</div>
+              <div class="step-desc">候选人入职后持续跟进，助力顺利融入</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 合作企业（可选） -->
-    <div class="section clients-section">
-      <div class="container">
-        <h2 class="section-title">合作企业</h2>
-        <div class="client-logos">
-          <div class="client-logo" v-for="logo in customerLogos" :key="logo.name">
-            <img :src="logo.path" :alt="logo.name" class="customer-logo-img">
+      <!-- 我们的优势 -->
+      <div class="section advantage-section">
+        <div class="container">
+          <h2 class="section-title">我们的优势</h2>
+          <div class="advantages">
+            <div class="advantage-item">
+              <div class="icon">🎯</div>
+              <h3>精准高效</h3>
+              <p>深度理解企业需求，精准匹配高端人才，推荐速度快</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon">🤝</div>
+              <h3>专业团队</h3>
+              <p>资深猎头顾问，丰富行业经验，服务流程规范</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon">🔒</div>
+              <h3>信息保密</h3>
+              <p>严格保护企业与候选人信息安全，合作更安心</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon">🌐</div>
+              <h3>资源广泛</h3>
+              <p>覆盖多行业中高端人才库，满足多样化招聘需求</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 联系我们 -->
-    <div class="section contact-section">
-      <div class="container">
-        <h2 class="section-title">联系我们</h2>
-        <div class="contact-info">
-          <div class="contact-item">
-            <span class="icon">📞</span>
-            <span>电话：18572661888</span>
+      <!-- 合作企业（可选） -->
+      <div class="section clients-section">
+        <div class="container">
+          <h2 class="section-title">合作企业</h2>
+          <div class="client-logos">
+            <div class="client-logo" v-for="logo in customerLogos" :key="logo.name">
+              <img :src="logo.path" :alt="logo.name" class="customer-logo-img">
+            </div>
           </div>
-          <div class="contact-item">
-            <span class="icon">📧</span>
-            <span>邮箱：18672661888@ruicai.com</span>
-          </div>
-          <div class="contact-item">
-            <span class="icon">📍</span>
-            <span>地址：湖北省荆门市东宝区人力资源产业园A2栋三楼</span>
+        </div>
+      </div>
+
+      <!-- 联系我们 -->
+      <div class="section contact-section">
+        <div class="container">
+          <h2 class="section-title">联系我们</h2>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="icon">📞</span>
+              <span>电话：18572661888</span>
+            </div>
+            <div class="contact-item">
+              <span class="icon">📧</span>
+              <span>邮箱：18672661888@ruicai.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="icon">📍</span>
+              <span>地址：湖北省荆门市东宝区人力资源产业园A2栋三楼</span>
+            </div>
           </div>
         </div>
       </div>

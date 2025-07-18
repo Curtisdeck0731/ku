@@ -1,150 +1,176 @@
 <template>
   <div class="home-page">
-    <!-- 主横幅区域 -->
-    <div class="banner">
-      <div class="container">
-        <div class="banner-content">
-          <h1>企业人力资源管理一站式服务</h1>
-          <p>为您提供专业的人才招聘、HR咨询、劳务外包等全方位人力资源解决方案</p>
-          <div class="banner-buttons">
-            <router-link :to="{ name: 'service' }" class="btn primary">我要求职</router-link>
-            <router-link :to="{ name: 'hire' }" class="btn secondary">我要招人</router-link>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 服务介绍区域 -->
-    <div class="services section" ref="serviceSection" :class="{ 'fade-in-up': isVisible }">
-      <div class="container">
-        <h2 class="section-title">我们的服务</h2>
-        <div class="row">
-          <div class="service-card col col-md-6 col-xs-12">
-            <router-link :to="{ name: 'service' }" class="card">
-              <div class="icon"><i class="fas fa-search"></i></div>
-              <h3>人才招聘</h3>
-              <p>精准匹配企业需求，为您筛选最合适的人才，提升招聘效率</p>
-            </router-link>
-          </div>
-          <div class="service-card col col-md-6 col-xs-12">
-            <router-link :to="{ name: 'hr' }" class="card">
-              <div class="icon"><i class="fas fa-users"></i></div>
-              <h3>HR咨询</h3>
-              <p>提供专业HR管理咨询，优化企业人力资源结构，提升管理效率</p>
-            </router-link>
-          </div>
-          <div class="service-card col col-md-6 col-xs-12">
-            <router-link :to="{ name: 'service' }" class="card">
-              <div class="icon"><i class="fas fa-handshake"></i></div>
-              <h3>劳务派遣</h3>
-              <p>为企业提供灵活用工解决方案，减轻HR管理压力，降低用工成本</p>
-            </router-link>
-          </div>
-          <div class="service-card col col-md-6 col-xs-12">
-            <router-link :to="{ name: 'ehrIntro' }" class="card">
-              <div class="icon"><i class="fas fa-robot"></i></div>
-              <h3>数智e-HR系统</h3>
-              <p>结合人力资源管理变革，打造数智化HR管理平台，实现人力资源数字化转型</p>
-            </router-link>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 关于我们区域 -->
-    <div class="about-us section">
-      <div class="container">
-        <div class="row">
-          <div class="about-content col col-md-6 col-xs-12">
-            <h2>关于睿才</h2>
-            <p>湖北睿才是一家秉持"专业、高效、创新"理念的人力资源服务公司，与省市多家权威机构深度合作，拥有高级人力资源管理师和专业顾问团队，致力于为企业提供全方位的人力资源解决方案。</p>
-            <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
-            <router-link :to="{ name: 'aboutIntro' }" class="btn outline">了解更多</router-link>
-          </div>
-          <div class="about-image col col-md-6 col-xs-12">
-            <img src="/images/logoicon.png" alt="关于睿才" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 客户案例区域 -->
-    <div class="clients section">
-      <div class="container">
-        <h2 class="section-title">合作客户</h2>
-        <div class="client-logos">
-          <div class="client-logo" v-for="logo in customerLogos" :key="logo.name">
-            <img :src="logo.path" :alt="logo.name" class="customer-logo-img">
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 联系我们区域 -->
-    <div class="contact-section section">
-      <div class="container">
-        <h2 class="section-title">联系我们</h2>
-        <div class="row">
-          <div class="contact-info col col-md-6 col-xs-12">
-            <div class="contact-item">
-              <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
-              <div class="text">
-                <h4>公司地址</h4>
-                <p>湖北省荆门市东宝区人力资源产业园A2栋三楼</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="icon"><i class="fas fa-phone"></i></div>
-              <div class="text">
-                <h4>联系电话</h4>
-                <p>18572661888</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="icon"><i class="fas fa-envelope"></i></div>
-              <div class="text">
-                <h4>电子邮箱</h4>
-                <p>18672661888@rchrbp.com</p>
-              </div>
+    <div class="main-content">
+      <!-- 主横幅区域 -->
+      <div class="banner">
+        <div class="container">
+          <div class="banner-content">
+            <h1>企业人力资源管理一站式服务</h1>
+            <p>为您提供专业的人才招聘、HR咨询、劳务外包等全方位人力资源解决方案</p>
+            <div class="banner-buttons">
+              <a @click.prevent="showJobSeekPopup" class="btn primary">我要求职</a>
+              <a @click.prevent="showHirePopup" class="btn secondary">我要招人</a>
             </div>
           </div>
-          <div class="contact-form col col-md-6 col-xs-12">
-            <form>
-              <div class="form-group">
-                <input type="text" placeholder="您的姓名" />
+        </div>
+      </div>
+
+      <!-- 服务介绍区域 -->
+      <div class="services section" ref="serviceSection" :class="{ 'fade-in-up': isVisible }">
+        <div class="container">
+          <h2 class="section-title">我们的服务</h2>
+          <div class="row">
+            <div class="service-card col col-md-6 col-xs-12">
+              <a href="#" class="card" @click.prevent="showJobSeekPopup">
+                <div class="icon"><i class="fas fa-search"></i></div>
+                <h3>人才招聘</h3>
+                <p>精准匹配企业需求，为您筛选最合适的人才，提升招聘效率</p>
+              </a>
+            </div>
+            <div class="service-card col col-md-6 col-xs-12">
+              <router-link :to="{ name: 'hr' }" class="card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3>HR咨询</h3>
+                <p>提供专业HR管理咨询，优化企业人力资源结构，提升管理效率</p>
+              </router-link>
+            </div>
+            <div class="service-card col col-md-6 col-xs-12">
+              <router-link :to="{ name: 'service' }" class="card">
+                <div class="icon"><i class="fas fa-handshake"></i></div>
+                <h3>劳务派遣</h3>
+                <p>为企业提供灵活用工解决方案，减轻HR管理压力，降低用工成本</p>
+              </router-link>
+            </div>
+            <div class="service-card col col-md-6 col-xs-12">
+              <router-link :to="{ name: 'ehrIntro' }" class="card">
+                <div class="icon"><i class="fas fa-robot"></i></div>
+                <h3>数智e-HR系统</h3>
+                <p>结合人力资源管理变革，打造数智化HR管理平台，实现人力资源数字化转型</p>
+              </router-link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 关于我们区域 -->
+      <div class="about-us section">
+        <div class="container">
+          <div class="row">
+            <div class="about-content col col-md-6 col-xs-12">
+              <h2>关于睿才</h2>
+              <p>湖北睿才是一家秉持"专业、高效、创新"理念的人力资源服务公司，与省市多家权威机构深度合作，拥有高级人力资源管理师和专业顾问团队，致力于为企业提供全方位的人力资源解决方案。</p>
+              <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
+              <router-link :to="{ name: 'aboutIntro' }" class="btn outline">了解更多</router-link>
+            </div>
+            <div class="about-image col col-md-6 col-xs-12">
+              <img src="/images/logoicon.png" alt="关于睿才" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 客户案例区域 -->
+      <div class="clients section">
+        <div class="container">
+          <h2 class="section-title">合作客户</h2>
+          <div class="client-logos">
+            <div class="client-logo" v-for="logo in customerLogos" :key="logo.name">
+              <img :src="logo.path" :alt="logo.name" class="customer-logo-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 联系我们区域 -->
+      <div class="contact-section section">
+        <div class="container">
+          <h2 class="section-title">联系我们</h2>
+          <div class="row">
+            <div class="contact-info col col-md-6 col-xs-12">
+              <div class="contact-item">
+                <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="text">
+                  <h4>公司地址</h4>
+                  <p>湖北省荆门市东宝区人力资源产业园A2栋三楼</p>
+                </div>
               </div>
-              <div class="form-group">
-                <input type="email" placeholder="您的邮箱" />
+              <div class="contact-item">
+                <div class="icon"><i class="fas fa-phone"></i></div>
+                <div class="text">
+                  <h4>联系电话</h4>
+                  <p>18572661888</p>
+                </div>
               </div>
-              <div class="form-group">
-                <textarea placeholder="您的留言"></textarea>
+              <div class="contact-item">
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+                <div class="text">
+                  <h4>电子邮箱</h4>
+                  <p>18672661888@rchrbp.com</p>
+                </div>
               </div>
-              <button class="btn primary">发送留言</button>
-            </form>
+            </div>
+            <div class="contact-form col col-md-6 col-xs-12">
+              <form @submit.prevent="handleSubmitMessage">
+                <div class="form-group">
+                  <input type="text" placeholder="您的姓名" v-model="contactName" />
+                </div>
+                <div class="form-group">
+                  <input type="email" placeholder="您的邮箱" v-model="contactEmail" />
+                </div>
+                <div class="form-group">
+                  <textarea placeholder="您的留言" v-model="contactMessage"></textarea>
+                </div>
+                <button class="btn primary" type="submit">发送留言</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-      <div class="container">
-        <div class="copyright">
-          <p>&copy; 2023 睿才人力资源服务有限公司. 版权所有</p>
-        </div>
-      </div>
-    </footer>
+    <Footer />
+    <!-- 弹窗组件 -->
+    <MessagePopup
+      title="功能开发中"
+      message="求职功能暂未开放，敬请期待！"
+      v-model:visible="jobSeekPopupVisible"
+    />
+    
+    <MessagePopup
+      title="功能开发中"
+      message="招聘功能暂未开放，敬请期待！"
+      v-model:visible="hirePopupVisible"
+    />
+    <MessagePopup
+      title="功能开发中"
+      message="功能还未完善，敬请期待！"
+      v-model:visible="messagePopupVisible"
+    />
   </div>
 </template>
 
 <script>
 import { ref, onMounted, onUnmounted } from 'vue';
+import MessagePopup from './MessagePopup.vue';
+import Footer from './Footer.vue';
 
 export default {
   name: 'Home',
+  components: {
+    MessagePopup,
+    Footer
+  },
   setup() {
     const serviceSection = ref(null);
     const isVisible = ref(false);
+    const jobSeekPopupVisible = ref(false);
+    // hirePopupVisible和留言弹窗共用
+    const hirePopupVisible = ref(false);
+    // 留言表单相关
+    const contactName = ref('');
+    const contactEmail = ref('');
+    const contactMessage = ref('');
+    // hirePopupVisible和messagePopupVisible合并
+    const messagePopupVisible = ref(false);
     let observer = null;
     
     // 客户logo数据
@@ -189,7 +215,38 @@ export default {
       if (observer) observer.disconnect();
     });
 
-    return { serviceSection, isVisible, customerLogos };
+    const showJobSeekPopup = () => {
+      jobSeekPopupVisible.value = true;
+    };
+
+    // "我要招人"和留言都弹同一个弹窗
+    const showHirePopup = () => {
+      messagePopupVisible.value = true;
+    };
+
+    // 发送留言
+    const handleSubmitMessage = () => {
+      // 这里不校验内容，直接弹窗
+      messagePopupVisible.value = true;
+      contactName.value = '';
+      contactEmail.value = '';
+      contactMessage.value = '';
+    };
+
+    return { 
+      serviceSection, 
+      isVisible, 
+      customerLogos, 
+      jobSeekPopupVisible, 
+      // hirePopupVisible不再暴露
+      showJobSeekPopup,
+      showHirePopup,
+      contactName,
+      contactEmail,
+      contactMessage,
+      messagePopupVisible,
+      handleSubmitMessage
+    };
   }
 }
 </script>

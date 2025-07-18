@@ -1,262 +1,265 @@
 <template>
   <div class="hire-container">
-    <div class="hire-header">
-      <h1>企业招聘</h1>
-      <p>发布职位，寻找优秀人才</p>
-    </div>
-
-    <!-- 删除 role-tabs 区域，直接显示企业HR的内容 -->
-
-    <div class="hire-content">
-      <!-- 企业服务概览 -->
-      <div class="section employer-section">
-        <h2>企业招聘服务</h2>
-        <div class="service-cards">
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-bullhorn"></i>
-            </div>
-            <h3>职位发布</h3>
-            <p>快速发布职位，获得海量简历投递</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-search"></i>
-            </div>
-            <h3>人才搜索</h3>
-            <p>主动搜索匹配的人才简历库</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3>招聘管理</h3>
-            <p>高效的简历筛选和面试管理</p>
-          </div>
-        </div>
+    <div class="main-content">
+      <div class="hire-header">
+        <h1>企业招聘</h1>
+        <p>发布职位，寻找优秀人才</p>
       </div>
 
-      <!-- 数据统计 -->
-      <div class="section stats-section">
-        <h2>招聘效果数据</h2>
-        <div class="stats-cards">
-          <div class="stat-card">
-            <div class="stat-number">8,500+</div>
-            <div class="stat-label">合作企业</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">25万+</div>
-            <div class="stat-label">人才库规模</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">92%</div>
-            <div class="stat-label">职位满足率</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">5天</div>
-            <div class="stat-label">平均招聘周期</div>
+      <!-- 删除 role-tabs 区域，直接显示企业HR的内容 -->
+
+      <div class="hire-content">
+        <!-- 企业服务概览 -->
+        <div class="section employer-section">
+          <h2>企业招聘服务</h2>
+          <div class="service-cards">
+            <div class="card">
+              <div class="card-icon">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <h3>职位发布</h3>
+              <p>快速发布职位，获得海量简历投递</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">
+                <i class="fas fa-search"></i>
+              </div>
+              <h3>人才搜索</h3>
+              <p>主动搜索匹配的人才简历库</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>招聘管理</h3>
+              <p>高效的简历筛选和面试管理</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 职位发布表单 -->
-      <div class="section post-job-section">
-        <h2>发布职位</h2>
-        <form class="job-form" @submit.prevent="submitJob">
-          <div class="form-group">
-            <label for="company">公司名称 <span class="required">*</span></label>
-            <input type="text" id="company" v-model="jobForm.company" placeholder="请输入公司名称">
+        <!-- 数据统计 -->
+        <div class="section stats-section">
+          <h2>招聘效果数据</h2>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <div class="stat-number">8,500+</div>
+              <div class="stat-label">合作企业</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">25万+</div>
+              <div class="stat-label">人才库规模</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">92%</div>
+              <div class="stat-label">职位满足率</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">5天</div>
+              <div class="stat-label">平均招聘周期</div>
+            </div>
           </div>
-          
-          <div class="form-row">
+        </div>
+
+        <!-- 职位发布表单 -->
+        <div class="section post-job-section">
+          <h2>发布职位</h2>
+          <form class="job-form" @submit.prevent="submitJob">
             <div class="form-group">
-              <label for="position">职位名称 <span class="required">*</span></label>
-              <input type="text" id="position" v-model="jobForm.position" placeholder="请输入职位名称">
+              <label for="company">公司名称 <span class="required">*</span></label>
+              <input type="text" id="company" v-model="jobForm.company" placeholder="请输入公司名称">
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="position">职位名称 <span class="required">*</span></label>
+                <input type="text" id="position" v-model="jobForm.position" placeholder="请输入职位名称">
+              </div>
+              
+              <div class="form-group">
+                <label for="department">所属部门</label>
+                <input type="text" id="department" v-model="jobForm.department" placeholder="请输入所属部门">
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="location">工作地点 <span class="required">*</span></label>
+                <input type="text" id="location" v-model="jobForm.location" placeholder="请输入工作地点">
+              </div>
+              
+              <div class="form-group">
+                <label for="jobType">工作类型</label>
+                <select id="jobType" v-model="jobForm.jobType">
+                  <option value="">请选择工作类型</option>
+                  <option value="全职">全职</option>
+                  <option value="兼职">兼职</option>
+                  <option value="实习">实习</option>
+                  <option value="校招">校招</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="experience">经验要求</label>
+                <select id="experience" v-model="jobForm.experience">
+                  <option value="">请选择经验要求</option>
+                  <option value="应届生">应届生</option>
+                  <option value="1年以内">1年以内</option>
+                  <option value="1-3年">1-3年</option>
+                  <option value="3-5年">3-5年</option>
+                  <option value="5-10年">5-10年</option>
+                  <option value="10年以上">10年以上</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="education">学历要求</label>
+                <select id="education" v-model="jobForm.education">
+                  <option value="">请选择学历要求</option>
+                  <option value="不限">不限</option>
+                  <option value="高中">高中</option>
+                  <option value="大专">大专</option>
+                  <option value="本科">本科</option>
+                  <option value="硕士">硕士</option>
+                  <option value="博士">博士</option>
+                </select>
+              </div>
             </div>
             
             <div class="form-group">
-              <label for="department">所属部门</label>
-              <input type="text" id="department" v-model="jobForm.department" placeholder="请输入所属部门">
-            </div>
-          </div>
-          
-          <div class="form-row">
-            <div class="form-group">
-              <label for="location">工作地点 <span class="required">*</span></label>
-              <input type="text" id="location" v-model="jobForm.location" placeholder="请输入工作地点">
-            </div>
-            
-            <div class="form-group">
-              <label for="jobType">工作类型</label>
-              <select id="jobType" v-model="jobForm.jobType">
-                <option value="">请选择工作类型</option>
-                <option value="全职">全职</option>
-                <option value="兼职">兼职</option>
-                <option value="实习">实习</option>
-                <option value="校招">校招</option>
-              </select>
-            </div>
-          </div>
-          
-          <div class="form-row">
-            <div class="form-group">
-              <label for="experience">经验要求</label>
-              <select id="experience" v-model="jobForm.experience">
-                <option value="">请选择经验要求</option>
-                <option value="应届生">应届生</option>
-                <option value="1年以内">1年以内</option>
-                <option value="1-3年">1-3年</option>
-                <option value="3-5年">3-5年</option>
-                <option value="5-10年">5-10年</option>
-                <option value="10年以上">10年以上</option>
-              </select>
+              <label for="salary">薪资范围 <span class="required">*</span></label>
+              <div class="salary-range">
+                <select v-model="jobForm.salaryMin">
+                  <option value="">最低</option>
+                  <option v-for="n in 50" :key="`min-${n}`" :value="n">{{ n }}k</option>
+                </select>
+                <span class="salary-separator">-</span>
+                <select v-model="jobForm.salaryMax">
+                  <option value="">最高</option>
+                  <option v-for="n in 100" :key="`max-${n}`" :value="n">{{ n }}k</option>
+                </select>
+              </div>
             </div>
             
             <div class="form-group">
-              <label for="education">学历要求</label>
-              <select id="education" v-model="jobForm.education">
-                <option value="">请选择学历要求</option>
-                <option value="不限">不限</option>
-                <option value="高中">高中</option>
-                <option value="大专">大专</option>
-                <option value="本科">本科</option>
-                <option value="硕士">硕士</option>
-                <option value="博士">博士</option>
-              </select>
+              <label for="skills">技能要求</label>
+              <div class="skills-input">
+                <input 
+                  type="text" 
+                  v-model="skillInput" 
+                  @keyup.enter="addSkill" 
+                  placeholder="输入技能后按Enter添加"
+                >
+                <div class="skills-tags" v-if="jobForm.skills.length > 0">
+                  <span v-for="(skill, index) in jobForm.skills" :key="index" class="skill-tag">
+                    {{ skill }}
+                    <span class="remove-skill" @click="removeSkill(index)">×</span>
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-          
-          <div class="form-group">
-            <label for="salary">薪资范围 <span class="required">*</span></label>
-            <div class="salary-range">
-              <select v-model="jobForm.salaryMin">
-                <option value="">最低</option>
-                <option v-for="n in 50" :key="`min-${n}`" :value="n">{{ n }}k</option>
-              </select>
-              <span class="salary-separator">-</span>
-              <select v-model="jobForm.salaryMax">
-                <option value="">最高</option>
-                <option v-for="n in 100" :key="`max-${n}`" :value="n">{{ n }}k</option>
-              </select>
+            
+            <div class="form-group">
+              <label for="description">职位描述 <span class="required">*</span></label>
+              <textarea 
+                id="description" 
+                v-model="jobForm.description" 
+                rows="5" 
+                placeholder="请输入职位描述、岗位职责等信息"
+              ></textarea>
             </div>
-          </div>
-          
-          <div class="form-group">
-            <label for="skills">技能要求</label>
-            <div class="skills-input">
-              <input 
-                type="text" 
-                v-model="skillInput" 
-                @keyup.enter="addSkill" 
-                placeholder="输入技能后按Enter添加"
-              >
-              <div class="skills-tags" v-if="jobForm.skills.length > 0">
-                <span v-for="(skill, index) in jobForm.skills" :key="index" class="skill-tag">
-                  {{ skill }}
-                  <span class="remove-skill" @click="removeSkill(index)">×</span>
-                </span>
+            
+            <div class="form-group">
+              <label for="requirements">任职要求</label>
+              <textarea 
+                id="requirements" 
+                v-model="jobForm.requirements" 
+                rows="5" 
+                placeholder="请输入任职要求、能力素质要求等信息"
+              ></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label>福利待遇</label>
+              <div class="benefits-options">
+                <div 
+                  v-for="(benefit, index) in benefitOptions" 
+                  :key="index" 
+                  :class="['benefit-option', {'selected': jobForm.benefits.includes(benefit)}]"
+                  @click="toggleBenefit(benefit)"
+                >
+                  {{ benefit }}
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact">联系方式 <span class="required">*</span></label>
+              <input type="text" id="contact" v-model="jobForm.contact" placeholder="请输入联系方式">
+            </div>
+            
+            <button type="submit" class="submit-btn">发布职位</button>
+          </form>
+        </div>
+
+        <!-- 热门职位列表 -->
+        <div class="section hot-jobs-section">
+          <h2>热门职位推荐</h2>
+          <div class="hot-jobs-list">
+            <div class="hot-job-card" v-for="job in hotJobs" :key="job.id" @click="viewJobDetail(job.id)">
+              <div class="hot-job-header">
+                <h3>{{ job.title }}</h3>
+                <div class="hot-job-salary">{{ job.salary }}</div>
+              </div>
+              <div class="hot-job-company">{{ job.company }}</div>
+              <div class="hot-job-tags">
+                <span class="hot-job-tag">{{ job.location }}</span>
+                <span class="hot-job-tag">{{ job.experience }}</span>
+                <span class="hot-job-tag">{{ job.education }}</span>
               </div>
             </div>
           </div>
-          
-          <div class="form-group">
-            <label for="description">职位描述 <span class="required">*</span></label>
-            <textarea 
-              id="description" 
-              v-model="jobForm.description" 
-              rows="5" 
-              placeholder="请输入职位描述、岗位职责等信息"
-            ></textarea>
+          <div class="view-more-jobs">
+            <router-link to="/job-list" class="view-more-btn">查看更多职位</router-link>
           </div>
-          
-          <div class="form-group">
-            <label for="requirements">任职要求</label>
-            <textarea 
-              id="requirements" 
-              v-model="jobForm.requirements" 
-              rows="5" 
-              placeholder="请输入任职要求、能力素质要求等信息"
-            ></textarea>
-          </div>
-          
-          <div class="form-group">
-            <label>福利待遇</label>
-            <div class="benefits-options">
-              <div 
-                v-for="(benefit, index) in benefitOptions" 
-                :key="index" 
-                :class="['benefit-option', {'selected': jobForm.benefits.includes(benefit)}]"
-                @click="toggleBenefit(benefit)"
-              >
-                {{ benefit }}
-              </div>
-            </div>
-          </div>
-          
-          <div class="form-group">
-            <label for="contact">联系方式 <span class="required">*</span></label>
-            <input type="text" id="contact" v-model="jobForm.contact" placeholder="请输入联系方式">
-          </div>
-          
-          <button type="submit" class="submit-btn">发布职位</button>
-        </form>
-      </div>
+        </div>
 
-      <!-- 热门职位列表 -->
-      <div class="section hot-jobs-section">
-        <h2>热门职位推荐</h2>
-        <div class="hot-jobs-list">
-          <div class="hot-job-card" v-for="job in hotJobs" :key="job.id" @click="viewJobDetail(job.id)">
-            <div class="hot-job-header">
-              <h3>{{ job.title }}</h3>
-              <div class="hot-job-salary">{{ job.salary }}</div>
+        <!-- 企业优势 -->
+        <div class="section why-choose-section">
+          <h2>为什么选择睿才招聘</h2>
+          <div class="advantages">
+            <div class="advantage-item">
+              <h3>精准人才匹配</h3>
+              <p>基于AI算法，精准匹配企业需求与人才特质</p>
             </div>
-            <div class="hot-job-company">{{ job.company }}</div>
-            <div class="hot-job-tags">
-              <span class="hot-job-tag">{{ job.location }}</span>
-              <span class="hot-job-tag">{{ job.experience }}</span>
-              <span class="hot-job-tag">{{ job.education }}</span>
+            <div class="advantage-item">
+              <h3>高效招聘流程</h3>
+              <p>一站式招聘管理，节省80%招聘时间</p>
+            </div>
+            <div class="advantage-item">
+              <h3>专业招聘顾问</h3>
+              <p>一对一企业服务，解决招聘难题</p>
+            </div>
+            <div class="advantage-item">
+              <h3>行业领先平台</h3>
+              <p>覆盖全行业的人才资源库，满足多样化招聘需求</p>
             </div>
           </div>
         </div>
-        <div class="view-more-jobs">
-          <router-link to="/job-list" class="view-more-btn">查看更多职位</router-link>
-        </div>
       </div>
-
-      <!-- 企业优势 -->
-      <div class="section why-choose-section">
-        <h2>为什么选择睿才招聘</h2>
-        <div class="advantages">
-          <div class="advantage-item">
-            <h3>精准人才匹配</h3>
-            <p>基于AI算法，精准匹配企业需求与人才特质</p>
-          </div>
-          <div class="advantage-item">
-            <h3>高效招聘流程</h3>
-            <p>一站式招聘管理，节省80%招聘时间</p>
-          </div>
-          <div class="advantage-item">
-            <h3>专业招聘顾问</h3>
-            <p>一对一企业服务，解决招聘难题</p>
-          </div>
-          <div class="advantage-item">
-            <h3>行业领先平台</h3>
-            <p>覆盖全行业的人才资源库，满足多样化招聘需求</p>
-          </div>
+      
+      <!-- 成功提示弹窗 -->
+      <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
+        <div class="success-modal" @click.stop>
+          <div class="success-icon">✓</div>
+          <h3>发布成功！</h3>
+          <p>您的职位信息已成功发布，我们将尽快为您推荐合适人才</p>
+          <button @click="showSuccessModal = false" class="ok-btn">确定</button>
         </div>
       </div>
     </div>
-    
-    <!-- 成功提示弹窗 -->
-    <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
-      <div class="success-modal" @click.stop>
-        <div class="success-icon">✓</div>
-        <h3>发布成功！</h3>
-        <p>您的职位信息已成功发布，我们将尽快为您推荐合适人才</p>
-        <button @click="showSuccessModal = false" class="ok-btn">确定</button>
-      </div>
-    </div>
+    <Footer />
   </div>
 </template>
 

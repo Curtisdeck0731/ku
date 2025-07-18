@@ -1,623 +1,616 @@
 <template>
   <div class="hr-consulting-container">
-    <!-- 顶部横幅 -->
-    <div class="hr-banner">
-      <h1>HR管理咨询服务</h1>
-      <p>专业团队助力企业人力资源管理优化与提升</p>
-    </div>
-    
-    <div class="content-wrapper">
-      <!-- 服务简介部分 -->
-      <section class="intro-section">
-        <h2>服务简介</h2>
-        <p>睿才HR管理咨询服务致力于为企业提供全方位的人力资源管理解决方案。我们的顾问团队拥有丰富的行业经验和专业知识，能够深入了解企业需求，精准分析人力资源管理痛点，并提供量身定制的咨询服务，帮助企业建立高效、科学的人力资源管理体系。</p>
-        <p>无论您是初创企业需要搭建人力资源管理架构，还是成熟企业需要优化现有人力资源管理流程，我们都能为您提供专业、高效的服务支持，助力企业实现人才战略目标。</p>
-      </section>
-      
-      <!-- 主营业务部分 -->
-      <section class="main-business-section">
-        <div class="section-header">
-          <h2>主营业务</h2>
-          <p class="section-subtitle">提供全方位人力资源管理解决方案</p>
+    <div class="main-content">
+      <!-- 顶部横幅 -->
+      <div class="hr-banner">
+        <h1>HR管理咨询服务</h1>
+        <p>专业团队助力企业人力资源管理优化与提升</p>
+      </div>
+      <div class="content-wrapper">
+        <!-- 服务简介部分 -->
+        <section class="intro-section">
+          <h2>服务简介</h2>
+          <p>睿才HR管理咨询服务致力于为企业提供全方位的人力资源管理解决方案。我们的顾问团队拥有丰富的行业经验和专业知识，能够深入了解企业需求，精准分析人力资源管理痛点，并提供量身定制的咨询服务，帮助企业建立高效、科学的人力资源管理体系。</p>
+          <p>无论您是初创企业需要搭建人力资源管理架构，还是成熟企业需要优化现有人力资源管理流程，我们都能为您提供专业、高效的服务支持，助力企业实现人才战略目标。</p>
+        </section>
+        <!-- 主营业务部分 -->
+        <section class="main-business-section">
+          <div class="section-header">
+            <h2>主营业务</h2>
+            <p class="section-subtitle">提供全方位人力资源管理解决方案</p>
+          </div>
+          <div class="business-container">
+            <div class="business-item">
+              <div class="business-icon">
+                <i class="icon-consulting">📚</i>
+              </div>
+              <div class="business-content">
+                <div class="business-number">1</div>
+                <h3>企业管理咨询、培训、人力资源管理项目搭建</h3>
+                <p>提供企业管理诊断与咨询服务，精益生产与积分制导入，各类人力资源管理体系搭建与优化</p>
+              </div>
+            </div>
+            
+            <div class="business-item">
+              <div class="business-icon">
+                <i class="icon-ehr">💻</i>
+              </div>
+              <div class="business-content">
+                <div class="business-number">2</div>
+                <h3>E-HR（HR系统定制及开发）</h3>
+                <p>根据企业需求定制开发人力资源管理系统，实现人力资源管理数字化、智能化</p>
+              </div>
+            </div>
+            
+            <div class="business-item">
+              <div class="business-icon">
+                <i class="icon-share">🔄</i>
+              </div>
+              <div class="business-content">
+                <div class="business-number">3</div>
+                <h3>共享人力资源管理中心</h3>
+                <p>创新超级人力资源管理中心模式，为多家企业同时提供深度人力资源管理服务</p>
+              </div>
+            </div>
+            
+            <div class="business-item">
+              <div class="business-icon">
+                <i class="icon-outsource">🔗</i>
+              </div>
+              <div class="business-content">
+                <div class="business-number">4</div>
+                <h3>猎头、代招聘、劳务派遣、人力服务外包</h3>
+                <p>提供人才寻访、招聘外包、劳务派遣、产线外包、项目外包等一站式人力资源服务</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 服务项目部分 -->
+        <section class="services-section">
+          <div class="section-header">
+            <h2>服务项目</h2>
+            <p class="section-subtitle">专业定制，精准服务，助力企业人力资源管理升级</p>
+          </div>
+          
+          <div class="services-tabs">
+            <div class="tabs-header">
+              <div class="tab-btn" :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">人才服务</div>
+              <div class="tab-btn" :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">管理咨询</div>
+              <div class="tab-btn" :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">培训体系</div>
+              <div class="tab-btn" :class="{ active: activeTab === 'tab4' }" @click="activeTab = 'tab4'">资源共享</div>
+            </div>
+            
+            <div class="tabs-content">
+              <!-- 人才服务 Tab -->
+              <div class="tab-pane" :class="{ active: activeTab === 'tab1' }">
+                <div class="services-grid">
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-headhunting">🔍</i>
+                    </div>
+                    <h3>猎头</h3>
+                    <p>高级人才寻访，高级人才委托招聘。为企业精准匹配符合组织文化和业务需求的中高层管理人才和关键岗位人才。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-staffing">👥</i>
+                    </div>
+                    <h3>劳务派遣</h3>
+                    <p>劳务派遣单位与被派遣劳动者建立劳动关系，并将劳动者派遣到用工单位，被派遣劳动者在用工单位的指挥、监督下从事劳动的新型用工形式。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-recruitment">📋</i>
+                    </div>
+                    <h3>代理招聘</h3>
+                    <p>代理招聘是为企业提供整体招聘解决方案，快捷高效地为企业招募到所需要人才。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-career">📈</i>
+                    </div>
+                    <h3>职业规划</h3>
+                    <p>对职业生涯乃至人生进行持续的系统的计划的过程，它包括职业定位、目标设定和通道设计三个要素。</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 管理咨询 Tab -->
+              <div class="tab-pane" :class="{ active: activeTab === 'tab2' }">
+                <div class="services-grid">
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-consulting">🔄</i>
+                    </div>
+                    <h3>企业管理咨询</h3>
+                    <p>企业管理咨询亦称"企业诊断"。企业管理专家运用科学方法，在调查分析的基础上，找出企业管理中存在的问题，提出具体改进方案，并指导实施，帮助企业改善经营管理的一种服务性活动。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-lean">⚙️</i>
+                    </div>
+                    <h3>精益生产导入</h3>
+                    <p>精益生产有两大特征：准时生产、全员积极参与改善。正是因为两大特征，才能"以越来越少的投入获取越来越多的产出"。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-points">🏆</i>
+                    </div>
+                    <h3>积分制导入</h3>
+                    <p>积分制管理是指把积分制度用于对人的管理，以积分来衡量人的自我价值，反映和考核人的综合表现，然后再把各种物资待遇、福利与积分挂钩，并向高分人群倾斜，从而达到激励人的主观能动性。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-performance">📊</i>
+                    </div>
+                    <h3>薪酬绩效方案</h3>
+                    <p>所谓绩效管理，是指各级管理者和员工为了达到组织目标，共同参与的绩效计划制定、绩效辅导沟通、绩效考核评价、绩效结果应用、绩效目标提升的持续循环过程。</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 培训体系 Tab -->
+              <div class="tab-pane" :class="{ active: activeTab === 'tab3' }">
+                <div class="services-grid">
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-training">🎓</i>
+                    </div>
+                    <h3>培训分享</h3>
+                    <p>涵盖管理培训、人力资源培训、通识培训、职业技能培训以及户外拓展体验式培训。帮助企业提升员工专业能力和职业素养。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-system">🔧</i>
+                    </div>
+                    <h3>培训体系建设</h3>
+                    <p>为实现一定的培训目标，将培训三要素（讲师、学员、教材）进行合理、有计划、有系统的安排而形成的一种指导性文件。通常一个完整的培训体系包括：培训课程体系、培训师管理制度、培训效果评估和培训管理体系四部分组成。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-assessment">📝</i>
+                    </div>
+                    <h3>人才测评盘点</h3>
+                    <p>通过人才盘点一辨识人才，全方位评价各级人才，让高潜浮出水面。实战练兵，展示并提升管理者的识人用人水平。统一语言，不同管理者用同一把尺子评价人。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-project">🏗️</i>
+                    </div>
+                    <h3>管理项目搭建</h3>
+                    <p>人力资源管理项目（招聘体系、培训体系、绩效体系、薪酬福利体系、HR管理体系、HR三支柱模型）、企业管理类项目（战略管理、销售、5S等）等项目搭建服务。</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 资源共享 Tab -->
+              <div class="tab-pane" :class="{ active: activeTab === 'tab4' }">
+                <div class="services-grid">
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-sharing">🔄</i>
+                    </div>
+                    <h3>共享HR管理中心</h3>
+                    <p>创新超级人力资源管理中心，共享HR专家指导并派驻HRD、HR同时支持多家中小企业人力资源工作，提高人效助力企业更好的发展。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-outsourcing">📦</i>
+                    </div>
+                    <h3>人力资源外包 (HRO)</h3>
+                    <p>将人力资源管理的一些职能对外承包给专业机构操作的管理策略。旨在有效地提高效率，并使外包职能的运作更加专业化。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-project-outsourcing">🛠️</i>
+                    </div>
+                    <h3>项目外包</h3>
+                    <p>一种外包给企业外部服务提供商来完成的经济活动，面临非核心工作、临时性项目、甚至于短期需求的事务，如果聘请正职人员，不但是成本的增加，项目结束后的人员去留问题也会是人事管理上的隐忧。</p>
+                  </div>
+                  
+                  <div class="service-card">
+                    <div class="service-icon">
+                      <i class="icon-files">📂</i>
+                    </div>
+                    <h3>人事档案托管</h3>
+                    <p>人事档案是记录一个人的主要经历、政治面貌、品德作风等个人情况的文件材料，起着凭证、依据和参考的作用，在个人转正定级、职称申报、办理养老保险以及计算考研等相关证明时时都需要用到档案。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 咨询流程部分 -->
+        <section class="process-section">
+          <h2>咨询流程</h2>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <h3>需求分析</h3>
+                <p>深入了解企业背景、业务特点和管理痛点，明确咨询目标和范围。</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <h3>方案设计</h3>
+                <p>基于需求分析结果，制定符合企业实际情况的解决方案。</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <h3>方案实施</h3>
+                <p>协助企业落地执行方案，提供专业指导和培训支持。</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">04</div>
+              <div class="step-content">
+                <h3>效果评估</h3>
+                <p>跟踪方案实施效果，收集反馈意见，持续优化改进。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 团队专家介绍部分 -->
+        <section class="team-section">
+          <div class="section-header">
+            <h2>团队专家介绍</h2>
+            <p class="section-subtitle">拥有丰富经验的专业人力资源顾问团队</p>
+          </div>
+          
+          <div class="experts-container">
+            <!-- 专家卡片 -->
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Kong.png" alt="孔华林" />
+                </div>
+                <div class="expert-title">
+                  <h3>孔华林</h3>
+                  <span class="expert-position">CEO</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>国家高级（一级）人力资源管理师、高级企业管理咨询师</li>
+                  <li>亚商MBA硕士、荆门市新联会秘书长、职业经理人分会会长</li>
+                  <li>人力资源管理师协会常务副会长、智库联盟杰出经理人</li>
+                  <li>湖北睿才创始人</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Tu.png" alt="涂洪波" />
+                </div>
+                <div class="expert-title">
+                  <h3>涂洪波</h3>
+                  <span class="expert-position">特聘教授</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>教育部学位与研究生教育发展中心博士、硕士学位论文评审专家</li>
+                  <li>湖北省科技成果评审专家、管理学博士、教授、博士生导师</li>
+                  <li>主持中省市项目十余项，参与企业管理项目十余项</li>
+                  <li>出版学术专著2部，发表学术论文40多篇</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Liu.png" alt="刘昌新" />
+                </div>
+                <div class="expert-title">
+                  <h3>刘昌新</h3>
+                  <span class="expert-position">高级顾问</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>中科院博士，中国科学院科技战略咨询研究院副研究员</li>
+                  <li>主持或参与国家重点研发计划项目、国家自然科学基金等20余项</li>
+                  <li>在SCI/SSCI、中文核心期刊上发表论文60余篇</li>
+                  <li>申请获软件著作权3份，政策建议报告多次被中办、国办采用</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/KongFang.png" alt="孔方圆" />
+                </div>
+                <div class="expert-title">
+                  <h3>孔方圆</h3>
+                  <span class="expert-position">合作专家</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>佛山森普咨询管理公司创始人</li>
+                  <li>首届顺德政府质量奖评审专家</li>
+                  <li>精益生产管理提升首席顾问师</li>
+                  <li>中小企业老板高绩效团队顾问</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Shi.png" alt="史济明" />
+                </div>
+                <div class="expert-title">
+                  <h3>史济明</h3>
+                  <span class="expert-position">高级顾问</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>人力资源管理专家</li>
+                  <li>武汉大学工商管理硕士（MBA）</li>
+                  <li>麦可睿商业研究院院长</li>
+                  <li>国家高级人力资源管理师</li>
+                  <li>湖北省经信委中小企业服务中心专家库成员</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/ChenSheng.png" alt="陈盛棋" />
+                </div>
+                <div class="expert-title">
+                  <h3>陈盛棋</h3>
+                  <span class="expert-position">高级顾问</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>高级人力资源管理师、高级经济师、高级经营师</li>
+                  <li>注册一级建造师、电气工程师、ISO9001国家注册审核员</li>
+                  <li>武汉市创业导师、长江创业导师、武昌博士创业联盟创业导师</li>
+                  <li>武汉大学、华中科技大学等多所高校特邀讲师</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Rong.png" alt="荣凯峰" />
+                </div>
+                <div class="expert-title">
+                  <h3>荣凯峰</h3>
+                  <span class="expert-position">高级顾问</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>管理学博士，湖北省优秀共产党员</li>
+                  <li>国家高级经济师、企业人力资源管理师、化学工程师</li>
+                  <li>长江大学特聘专家</li>
+                  <li>管理学、国学、党史等课程讲师</li>
+                  <li>荆门市人力资源管理师协会荣誉会长</li>
+                  <li>荆门掇刀区作协副主席</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="expert-card">
+              <div class="expert-header">
+                <div class="expert-avatar">
+                  <img src="/images/experts/Yang.png" alt="杨先科" />
+                </div>
+                <div class="expert-title">
+                  <h3>杨先科</h3>
+                  <span class="expert-position">高级顾问</span>
+                </div>
+              </div>
+              <div class="expert-info">
+                <ul class="expert-details">
+                  <li>郑州轻工业大学本科毕业后，武汉大学和华南理工大学研究生学位</li>
+                  <li>国家高级（一级）人力资源管理师，全国高级经济师</li>
+                  <li>20多年职场生涯和授课经历，有三家上市公司中高层管理岗位经验</li>
+                  <li>是李宁荆门工业园的创始人之一，是美的学院、李宁集团授牌的金牌讲师</li>
+                  <li>在企业战略管理、激励机制、绩效变革、企业文化建设等方面有深入研究</li>
+                  <li>为美的、卫龙、云帆物业等国内多家公司提供管理咨询服务</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 创新项目介绍部分 -->
+        <section class="innovation-section">
+          <div class="section-header">
+            <h2>创新项目介绍</h2>
+            <p class="section-subtitle">共享人力资源管理服务中心</p>
+          </div>
+          
+          <div class="innovation-container">
+            <!-- 项目背景 -->
+            <div class="innovation-block">
+              <h3 class="innovation-title">
+                <span class="innovation-icon">🔍</span>
+                项目背景
+              </h3>
+              <div class="innovation-content">
+                <p>中小企业普遍面临的人力资源管理问题包括招聘、留存和培养员工的困难。薪酬体系不完善，缺乏有效的绩效激励和培训体系，导致员工缺乏动力和执行力，团队整体战斗力和创新能力不足。管理混乱，人效低下，责任心缺失，依赖老板单方面操心。这些问题根源于缺乏专业的人力资源管理，尤其在环境变化时问题更加明显。</p>
+              </div>
+            </div>
+            
+            <!-- 企业常规解决思路及痛点 -->
+            <div class="innovation-block">
+              <h3 class="innovation-title">
+                <span class="innovation-icon">❓</span>
+                企业常规解决思路及痛点
+              </h3>
+              <div class="innovation-content">
+                <p>企业通过每年25-40万的成本设立人力资源部，增大了中小企业投入压力。HR人员单一、专业性、行业性不全面，没有广泛的经验来支撑企业更好的发展。薪酬、个人发展以及人文环境等原因常常会导致流失更替，人力成本较大浪费且人力资源管理工作不能成体系有效衔接。</p>
+              </div>
+            </div>
+            
+            <!-- 创新共享人力资源管理服务中心 -->
+            <div class="innovation-block">
+              <h3 class="innovation-title">
+                <span class="innovation-icon">💡</span>
+                创新共享人力资源管理服务中心
+              </h3>
+              <div class="innovation-content">
+                <p>睿才人力通过成立超级人力资源管理中心，整合了人力资源六大模块和三支柱管理模式，招募了经验丰富的中高级人力资源管理师，为企业提供定制化的人力资源解决方案。此外，睿才还与高校和专业协会合作，不断研发适应现代企业的管理模式，以促进企业的快速发展。</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 创新项目优势 -->
+          <div class="advantages-container">
+            <h3 class="advantages-title">我们的优势</h3>
+            
+            <div class="advantages-grid">
+              <div class="advantage-item">
+                <div class="advantage-number">01</div>
+                <div class="advantage-content">
+                  <h4>降低成本</h4>
+                  <p>共享人力资源团队人力管理成本降低15万-30万/年对中小企业压力小</p>
+                </div>
+              </div>
+              
+              <div class="advantage-item">
+                <div class="advantage-number">02</div>
+                <div class="advantage-content">
+                  <h4>专业团队</h4>
+                  <p>共享人力资源团队持证上岗，专业性强、涉足行业多，以团队形式参与调研及规划，有广泛的经验和宽广的专业来支撑企业更好的发展</p>
+                </div>
+              </div>
+              
+              <div class="advantage-item">
+                <div class="advantage-number">03</div>
+                <div class="advantage-content">
+                  <h4>合作稳固</h4>
+                  <p>共享人力资源团队稳定性强，信号长期稳定合作，不担心人员流失更替，与企业共同发展成长</p>
+                </div>
+              </div>
+              
+              <div class="advantage-item">
+                <div class="advantage-number">04</div>
+                <div class="advantage-content">
+                  <h4>高效配套</h4>
+                  <p>共享人力资源团队属于团队作战，人力资源管理技术更专业、配套服务更效率，落地实操性更强</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 服务信息 -->
+          <div class="service-info">
+            <div class="service-info-item">
+              <h4>服务对象</h4>
+              <p>中小企业、人力资源管理薄弱的企业、需要人力资源管理赋能的企业、招商引资新投产企业</p>
+            </div>
+            
+            <div class="service-info-item">
+              <h4>服务方式</h4>
+              <p>1+N（一个全职HR加N个高级人力资源管理师专家以团队形式支撑）</p>
+            </div>
+          </div>
+        </section>
+        <!-- 咨询预约部分 -->
+        <section class="contact-section">
+          <h2>咨询预约</h2>
+          <div class="contact-content">
+            <div class="contact-info">
+              <h3>联系方式</h3>
+              <p><i class="icon-phone">📞</i> 咨询电话：18572661888</p>
+              <p><i class="icon-email">📧</i> 电子邮箱：
+                @ruicai.com</p>
+              <p><i class="icon-address">📍</i> 公司地址：湖北省荆门市东宝区人力资源产业园A2栋三楼</p>
+              <p class="contact-note">我们的顾问将在24小时内与您联系，为您提供专业咨询服务。</p>
+            </div>
+            
+            <div class="contact-form">
+              <h3>预约表单</h3>
+              <div class="form-group">
+                <label for="company">公司名称 <span class="required">*</span></label>
+                <input type="text" id="company" v-model="contactForm.company" placeholder="请输入公司名称">
+              </div>
+              
+              <div class="form-group">
+                <label for="name">联系人 <span class="required">*</span></label>
+                <input type="text" id="name" v-model="contactForm.name" placeholder="请输入联系人姓名">
+              </div>
+              
+              <div class="form-group">
+                <label for="position">职位</label>
+                <input type="text" id="position" v-model="contactForm.position" placeholder="请输入您的职位">
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">联系电话 <span class="required">*</span></label>
+                <input type="tel" id="phone" v-model="contactForm.phone" placeholder="请输入联系电话">
+              </div>
+              
+              <div class="form-group">
+                <label for="email">电子邮箱</label>
+                <input type="email" id="email" v-model="contactForm.email" placeholder="请输入电子邮箱">
+              </div>
+              
+              <div class="form-group">
+                <label for="service">咨询项目 <span class="required">*</span></label>
+                <select id="service" v-model="contactForm.service">
+                  <option value="">请选择咨询项目</option>
+                  <option value="HR战略规划">HR战略规划</option>
+                  <option value="组织架构设计">组织架构设计</option>
+                  <option value="绩效管理体系">绩效管理体系</option>
+                  <option value="薪酬福利体系">薪酬福利体系</option>
+                  <option value="人才培养体系">人才培养体系</option>
+                  <option value="企业文化建设">企业文化建设</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="message">咨询需求</label>
+                <textarea id="message" v-model="contactForm.message" rows="4" placeholder="请简要描述您的咨询需求"></textarea>
+              </div>
+              
+              <button type="submit" class="submit-btn" @click.prevent="submitForm">提交预约</button>
+            </div>
+          </div>
+        </section>
+        <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
+          <div class="modal-content" @click.stop>
+            <div class="success-icon">✓</div>
+            <h3>预约提交成功！</h3>
+            <p>感谢您的咨询预约，我们的顾问将在24小时内与您联系。</p>
+            <button @click="showSuccessModal = false">确定</button>
+          </div>
         </div>
-        
-        <div class="business-container">
-          <div class="business-item">
-            <div class="business-icon">
-              <i class="icon-consulting">📚</i>
-            </div>
-            <div class="business-content">
-              <div class="business-number">1</div>
-              <h3>企业管理咨询、培训、人力资源管理项目搭建</h3>
-              <p>提供企业管理诊断与咨询服务，精益生产与积分制导入，各类人力资源管理体系搭建与优化</p>
-            </div>
-          </div>
-          
-          <div class="business-item">
-            <div class="business-icon">
-              <i class="icon-ehr">💻</i>
-            </div>
-            <div class="business-content">
-              <div class="business-number">2</div>
-              <h3>E-HR（HR系统定制及开发）</h3>
-              <p>根据企业需求定制开发人力资源管理系统，实现人力资源管理数字化、智能化</p>
-            </div>
-          </div>
-          
-          <div class="business-item">
-            <div class="business-icon">
-              <i class="icon-share">🔄</i>
-            </div>
-            <div class="business-content">
-              <div class="business-number">3</div>
-              <h3>共享人力资源管理中心</h3>
-              <p>创新超级人力资源管理中心模式，为多家企业同时提供深度人力资源管理服务</p>
-            </div>
-          </div>
-          
-          <div class="business-item">
-            <div class="business-icon">
-              <i class="icon-outsource">🔗</i>
-            </div>
-            <div class="business-content">
-              <div class="business-number">4</div>
-              <h3>猎头、代招聘、劳务派遣、人力服务外包</h3>
-              <p>提供人才寻访、招聘外包、劳务派遣、产线外包、项目外包等一站式人力资源服务</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <!-- 服务项目部分 -->
-      <section class="services-section">
-        <div class="section-header">
-          <h2>服务项目</h2>
-          <p class="section-subtitle">专业定制，精准服务，助力企业人力资源管理升级</p>
-        </div>
-        
-        <div class="services-tabs">
-          <div class="tabs-header">
-            <div class="tab-btn" :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">人才服务</div>
-            <div class="tab-btn" :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">管理咨询</div>
-            <div class="tab-btn" :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">培训体系</div>
-            <div class="tab-btn" :class="{ active: activeTab === 'tab4' }" @click="activeTab = 'tab4'">资源共享</div>
-          </div>
-          
-          <div class="tabs-content">
-            <!-- 人才服务 Tab -->
-            <div class="tab-pane" :class="{ active: activeTab === 'tab1' }">
-              <div class="services-grid">
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-headhunting">🔍</i>
-                  </div>
-                  <h3>猎头</h3>
-                  <p>高级人才寻访，高级人才委托招聘。为企业精准匹配符合组织文化和业务需求的中高层管理人才和关键岗位人才。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-staffing">👥</i>
-                  </div>
-                  <h3>劳务派遣</h3>
-                  <p>劳务派遣单位与被派遣劳动者建立劳动关系，并将劳动者派遣到用工单位，被派遣劳动者在用工单位的指挥、监督下从事劳动的新型用工形式。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-recruitment">📋</i>
-                  </div>
-                  <h3>代理招聘</h3>
-                  <p>代理招聘是为企业提供整体招聘解决方案，快捷高效地为企业招募到所需要人才。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-career">📈</i>
-                  </div>
-                  <h3>职业规划</h3>
-                  <p>对职业生涯乃至人生进行持续的系统的计划的过程，它包括职业定位、目标设定和通道设计三个要素。</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 管理咨询 Tab -->
-            <div class="tab-pane" :class="{ active: activeTab === 'tab2' }">
-              <div class="services-grid">
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-consulting">🔄</i>
-                  </div>
-                  <h3>企业管理咨询</h3>
-                  <p>企业管理咨询亦称"企业诊断"。企业管理专家运用科学方法，在调查分析的基础上，找出企业管理中存在的问题，提出具体改进方案，并指导实施，帮助企业改善经营管理的一种服务性活动。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-lean">⚙️</i>
-                  </div>
-                  <h3>精益生产导入</h3>
-                  <p>精益生产有两大特征：准时生产、全员积极参与改善。正是因为两大特征，才能"以越来越少的投入获取越来越多的产出"。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-points">🏆</i>
-                  </div>
-                  <h3>积分制导入</h3>
-                  <p>积分制管理是指把积分制度用于对人的管理，以积分来衡量人的自我价值，反映和考核人的综合表现，然后再把各种物资待遇、福利与积分挂钩，并向高分人群倾斜，从而达到激励人的主观能动性。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-performance">📊</i>
-                  </div>
-                  <h3>薪酬绩效方案</h3>
-                  <p>所谓绩效管理，是指各级管理者和员工为了达到组织目标，共同参与的绩效计划制定、绩效辅导沟通、绩效考核评价、绩效结果应用、绩效目标提升的持续循环过程。</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 培训体系 Tab -->
-            <div class="tab-pane" :class="{ active: activeTab === 'tab3' }">
-              <div class="services-grid">
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-training">🎓</i>
-                  </div>
-                  <h3>培训分享</h3>
-                  <p>涵盖管理培训、人力资源培训、通识培训、职业技能培训以及户外拓展体验式培训。帮助企业提升员工专业能力和职业素养。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-system">🔧</i>
-                  </div>
-                  <h3>培训体系建设</h3>
-                  <p>为实现一定的培训目标，将培训三要素（讲师、学员、教材）进行合理、有计划、有系统的安排而形成的一种指导性文件。通常一个完整的培训体系包括：培训课程体系、培训师管理制度、培训效果评估和培训管理体系四部分组成。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-assessment">📝</i>
-                  </div>
-                  <h3>人才测评盘点</h3>
-                  <p>通过人才盘点一辨识人才，全方位评价各级人才，让高潜浮出水面。实战练兵，展示并提升管理者的识人用人水平。统一语言，不同管理者用同一把尺子评价人。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-project">🏗️</i>
-                  </div>
-                  <h3>管理项目搭建</h3>
-                  <p>人力资源管理项目（招聘体系、培训体系、绩效体系、薪酬福利体系、HR管理体系、HR三支柱模型）、企业管理类项目（战略管理、销售、5S等）等项目搭建服务。</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 资源共享 Tab -->
-            <div class="tab-pane" :class="{ active: activeTab === 'tab4' }">
-              <div class="services-grid">
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-sharing">🔄</i>
-                  </div>
-                  <h3>共享HR管理中心</h3>
-                  <p>创新超级人力资源管理中心，共享HR专家指导并派驻HRD、HR同时支持多家中小企业人力资源工作，提高人效助力企业更好的发展。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-outsourcing">📦</i>
-                  </div>
-                  <h3>人力资源外包 (HRO)</h3>
-                  <p>将人力资源管理的一些职能对外承包给专业机构操作的管理策略。旨在有效地提高效率，并使外包职能的运作更加专业化。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-project-outsourcing">🛠️</i>
-                  </div>
-                  <h3>项目外包</h3>
-                  <p>一种外包给企业外部服务提供商来完成的经济活动，面临非核心工作、临时性项目、甚至于短期需求的事务，如果聘请正职人员，不但是成本的增加，项目结束后的人员去留问题也会是人事管理上的隐忧。</p>
-                </div>
-                
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="icon-files">📂</i>
-                  </div>
-                  <h3>人事档案托管</h3>
-                  <p>人事档案是记录一个人的主要经历、政治面貌、品德作风等个人情况的文件材料，起着凭证、依据和参考的作用，在个人转正定级、职称申报、办理养老保险以及计算考研等相关证明时时都需要用到档案。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <!-- 咨询流程部分 -->
-      <section class="process-section">
-        <h2>咨询流程</h2>
-        <div class="process-steps">
-          <div class="step">
-            <div class="step-number">01</div>
-            <div class="step-content">
-              <h3>需求分析</h3>
-              <p>深入了解企业背景、业务特点和管理痛点，明确咨询目标和范围。</p>
-            </div>
-          </div>
-          
-          <div class="step">
-            <div class="step-number">02</div>
-            <div class="step-content">
-              <h3>方案设计</h3>
-              <p>基于需求分析结果，制定符合企业实际情况的解决方案。</p>
-            </div>
-          </div>
-          
-          <div class="step">
-            <div class="step-number">03</div>
-            <div class="step-content">
-              <h3>方案实施</h3>
-              <p>协助企业落地执行方案，提供专业指导和培训支持。</p>
-            </div>
-          </div>
-          
-          <div class="step">
-            <div class="step-number">04</div>
-            <div class="step-content">
-              <h3>效果评估</h3>
-              <p>跟踪方案实施效果，收集反馈意见，持续优化改进。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <!-- 团队专家介绍部分 -->
-      <section class="team-section">
-        <div class="section-header">
-          <h2>团队专家介绍</h2>
-          <p class="section-subtitle">拥有丰富经验的专业人力资源顾问团队</p>
-        </div>
-        
-        <div class="experts-container">
-          <!-- 专家卡片 -->
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Kong.png" alt="孔华林" />
-              </div>
-              <div class="expert-title">
-                <h3>孔华林</h3>
-                <span class="expert-position">CEO</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>国家高级（一级）人力资源管理师、高级企业管理咨询师</li>
-                <li>亚商MBA硕士、荆门市新联会秘书长、职业经理人分会会长</li>
-                <li>人力资源管理师协会常务副会长、智库联盟杰出经理人</li>
-                <li>湖北睿才创始人</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Tu.png" alt="涂洪波" />
-              </div>
-              <div class="expert-title">
-                <h3>涂洪波</h3>
-                <span class="expert-position">特聘教授</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>教育部学位与研究生教育发展中心博士、硕士学位论文评审专家</li>
-                <li>湖北省科技成果评审专家、管理学博士、教授、博士生导师</li>
-                <li>主持中省市项目十余项，参与企业管理项目十余项</li>
-                <li>出版学术专著2部，发表学术论文40多篇</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Liu.png" alt="刘昌新" />
-              </div>
-              <div class="expert-title">
-                <h3>刘昌新</h3>
-                <span class="expert-position">高级顾问</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>中科院博士，中国科学院科技战略咨询研究院副研究员</li>
-                <li>主持或参与国家重点研发计划项目、国家自然科学基金等20余项</li>
-                <li>在SCI/SSCI、中文核心期刊上发表论文60余篇</li>
-                <li>申请获软件著作权3份，政策建议报告多次被中办、国办采用</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/KongFang.png" alt="孔方圆" />
-              </div>
-              <div class="expert-title">
-                <h3>孔方圆</h3>
-                <span class="expert-position">合作专家</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>佛山森普咨询管理公司创始人</li>
-                <li>首届顺德政府质量奖评审专家</li>
-                <li>精益生产管理提升首席顾问师</li>
-                <li>中小企业老板高绩效团队顾问</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Shi.png" alt="史济明" />
-              </div>
-              <div class="expert-title">
-                <h3>史济明</h3>
-                <span class="expert-position">高级顾问</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>人力资源管理专家</li>
-                <li>武汉大学工商管理硕士（MBA）</li>
-                <li>麦可睿商业研究院院长</li>
-                <li>国家高级人力资源管理师</li>
-                <li>湖北省经信委中小企业服务中心专家库成员</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/ChenSheng.png" alt="陈盛棋" />
-              </div>
-              <div class="expert-title">
-                <h3>陈盛棋</h3>
-                <span class="expert-position">高级顾问</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>高级人力资源管理师、高级经济师、高级经营师</li>
-                <li>注册一级建造师、电气工程师、ISO9001国家注册审核员</li>
-                <li>武汉市创业导师、长江创业导师、武昌博士创业联盟创业导师</li>
-                <li>武汉大学、华中科技大学等多所高校特邀讲师</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Rong.png" alt="荣凯峰" />
-              </div>
-              <div class="expert-title">
-                <h3>荣凯峰</h3>
-                <span class="expert-position">高级顾问</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>管理学博士，湖北省优秀共产党员</li>
-                <li>国家高级经济师、企业人力资源管理师、化学工程师</li>
-                <li>长江大学特聘专家</li>
-                <li>管理学、国学、党史等课程讲师</li>
-                <li>荆门市人力资源管理师协会荣誉会长</li>
-                <li>荆门掇刀区作协副主席</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="expert-card">
-            <div class="expert-header">
-              <div class="expert-avatar">
-                <img src="/images/experts/Yang.png" alt="杨先科" />
-              </div>
-              <div class="expert-title">
-                <h3>杨先科</h3>
-                <span class="expert-position">高级顾问</span>
-              </div>
-            </div>
-            <div class="expert-info">
-              <ul class="expert-details">
-                <li>郑州轻工业大学本科毕业后，武汉大学和华南理工大学研究生学位</li>
-                <li>国家高级（一级）人力资源管理师，全国高级经济师</li>
-                <li>20多年职场生涯和授课经历，有三家上市公司中高层管理岗位经验</li>
-                <li>是李宁荆门工业园的创始人之一，是美的学院、李宁集团授牌的金牌讲师</li>
-                <li>在企业战略管理、激励机制、绩效变革、企业文化建设等方面有深入研究</li>
-                <li>为美的、卫龙、云帆物业等国内多家公司提供管理咨询服务</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <!-- 创新项目介绍部分 -->
-      <section class="innovation-section">
-        <div class="section-header">
-          <h2>创新项目介绍</h2>
-          <p class="section-subtitle">共享人力资源管理服务中心</p>
-        </div>
-        
-        <div class="innovation-container">
-          <!-- 项目背景 -->
-          <div class="innovation-block">
-            <h3 class="innovation-title">
-              <span class="innovation-icon">🔍</span>
-              项目背景
-            </h3>
-            <div class="innovation-content">
-              <p>中小企业普遍面临的人力资源管理问题包括招聘、留存和培养员工的困难。薪酬体系不完善，缺乏有效的绩效激励和培训体系，导致员工缺乏动力和执行力，团队整体战斗力和创新能力不足。管理混乱，人效低下，责任心缺失，依赖老板单方面操心。这些问题根源于缺乏专业的人力资源管理，尤其在环境变化时问题更加明显。</p>
-            </div>
-          </div>
-          
-          <!-- 企业常规解决思路及痛点 -->
-          <div class="innovation-block">
-            <h3 class="innovation-title">
-              <span class="innovation-icon">❓</span>
-              企业常规解决思路及痛点
-            </h3>
-            <div class="innovation-content">
-              <p>企业通过每年25-40万的成本设立人力资源部，增大了中小企业投入压力。HR人员单一、专业性、行业性不全面，没有广泛的经验来支撑企业更好的发展。薪酬、个人发展以及人文环境等原因常常会导致流失更替，人力成本较大浪费且人力资源管理工作不能成体系有效衔接。</p>
-            </div>
-          </div>
-          
-          <!-- 创新共享人力资源管理服务中心 -->
-          <div class="innovation-block">
-            <h3 class="innovation-title">
-              <span class="innovation-icon">💡</span>
-              创新共享人力资源管理服务中心
-            </h3>
-            <div class="innovation-content">
-              <p>睿才人力通过成立超级人力资源管理中心，整合了人力资源六大模块和三支柱管理模式，招募了经验丰富的中高级人力资源管理师，为企业提供定制化的人力资源解决方案。此外，睿才还与高校和专业协会合作，不断研发适应现代企业的管理模式，以促进企业的快速发展。</p>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 创新项目优势 -->
-        <div class="advantages-container">
-          <h3 class="advantages-title">我们的优势</h3>
-          
-          <div class="advantages-grid">
-            <div class="advantage-item">
-              <div class="advantage-number">01</div>
-              <div class="advantage-content">
-                <h4>降低成本</h4>
-                <p>共享人力资源团队人力管理成本降低15万-30万/年对中小企业压力小</p>
-              </div>
-            </div>
-            
-            <div class="advantage-item">
-              <div class="advantage-number">02</div>
-              <div class="advantage-content">
-                <h4>专业团队</h4>
-                <p>共享人力资源团队持证上岗，专业性强、涉足行业多，以团队形式参与调研及规划，有广泛的经验和宽广的专业来支撑企业更好的发展</p>
-              </div>
-            </div>
-            
-            <div class="advantage-item">
-              <div class="advantage-number">03</div>
-              <div class="advantage-content">
-                <h4>合作稳固</h4>
-                <p>共享人力资源团队稳定性强，信号长期稳定合作，不担心人员流失更替，与企业共同发展成长</p>
-              </div>
-            </div>
-            
-            <div class="advantage-item">
-              <div class="advantage-number">04</div>
-              <div class="advantage-content">
-                <h4>高效配套</h4>
-                <p>共享人力资源团队属于团队作战，人力资源管理技术更专业、配套服务更效率，落地实操性更强</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 服务信息 -->
-        <div class="service-info">
-          <div class="service-info-item">
-            <h4>服务对象</h4>
-            <p>中小企业、人力资源管理薄弱的企业、需要人力资源管理赋能的企业、招商引资新投产企业</p>
-          </div>
-          
-          <div class="service-info-item">
-            <h4>服务方式</h4>
-            <p>1+N（一个全职HR加N个高级人力资源管理师专家以团队形式支撑）</p>
-          </div>
-        </div>
-      </section>
-      
-      <!-- 咨询预约部分 -->
-      <section class="contact-section">
-        <h2>咨询预约</h2>
-        <div class="contact-content">
-          <div class="contact-info">
-            <h3>联系方式</h3>
-            <p><i class="icon-phone">📞</i> 咨询电话：18572661888</p>
-            <p><i class="icon-email">📧</i> 电子邮箱：
-              @ruicai.com</p>
-            <p><i class="icon-address">📍</i> 公司地址：湖北省荆门市东宝区人力资源产业园A2栋三楼</p>
-            <p class="contact-note">我们的顾问将在24小时内与您联系，为您提供专业咨询服务。</p>
-          </div>
-          
-          <div class="contact-form">
-            <h3>预约表单</h3>
-            <div class="form-group">
-              <label for="company">公司名称 <span class="required">*</span></label>
-              <input type="text" id="company" v-model="contactForm.company" placeholder="请输入公司名称">
-            </div>
-            
-            <div class="form-group">
-              <label for="name">联系人 <span class="required">*</span></label>
-              <input type="text" id="name" v-model="contactForm.name" placeholder="请输入联系人姓名">
-            </div>
-            
-            <div class="form-group">
-              <label for="position">职位</label>
-              <input type="text" id="position" v-model="contactForm.position" placeholder="请输入您的职位">
-            </div>
-            
-            <div class="form-group">
-              <label for="phone">联系电话 <span class="required">*</span></label>
-              <input type="tel" id="phone" v-model="contactForm.phone" placeholder="请输入联系电话">
-            </div>
-            
-            <div class="form-group">
-              <label for="email">电子邮箱</label>
-              <input type="email" id="email" v-model="contactForm.email" placeholder="请输入电子邮箱">
-            </div>
-            
-            <div class="form-group">
-              <label for="service">咨询项目 <span class="required">*</span></label>
-              <select id="service" v-model="contactForm.service">
-                <option value="">请选择咨询项目</option>
-                <option value="HR战略规划">HR战略规划</option>
-                <option value="组织架构设计">组织架构设计</option>
-                <option value="绩效管理体系">绩效管理体系</option>
-                <option value="薪酬福利体系">薪酬福利体系</option>
-                <option value="人才培养体系">人才培养体系</option>
-                <option value="企业文化建设">企业文化建设</option>
-                <option value="其他">其他</option>
-              </select>
-            </div>
-            
-            <div class="form-group">
-              <label for="message">咨询需求</label>
-              <textarea id="message" v-model="contactForm.message" rows="4" placeholder="请简要描述您的咨询需求"></textarea>
-            </div>
-            
-            <button type="submit" class="submit-btn" @click.prevent="submitForm">提交预约</button>
-          </div>
-        </div>
-      </section>
-    </div>
-    
-    <!-- 预约成功弹窗 -->
-    <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
-      <div class="modal-content" @click.stop>
-        <div class="success-icon">✓</div>
-        <h3>预约提交成功！</h3>
-        <p>感谢您的咨询预约，我们的顾问将在24小时内与您联系。</p>
-        <button @click="showSuccessModal = false">确定</button>
       </div>
     </div>
+    <Footer />
   </div>
 </template>
 
@@ -673,20 +666,41 @@ export default {
 
 <style scoped>
 .hr-consulting-container {
-  padding-top: 20px;
   max-width: 1200px;
   margin: 0 auto;
   font-family: "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .hr-banner {
-  background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+  background: url('/images/banner/banner-hr.png') center center/cover no-repeat;
   color: white;
   padding: 50px 20px;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 0;
   margin-bottom: 40px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hr-banner::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+.hr-banner h1, .hr-banner p {
+  position: relative;
+  z-index: 2;
 }
 
 .hr-banner h1 {

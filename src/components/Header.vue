@@ -30,8 +30,8 @@
               <div class="dropdown-wrapper" v-if="showRecruitmentDropdown">
                 <div class="dropdown-bridge"></div>
                 <div class="dropdown-content">
-                  <router-link :to="{ name: 'service' }">我要求职</router-link>
-                  <router-link :to="{ name: 'hire' }">我要招人</router-link>
+                  <a href="#" @click.prevent="showJobSeekPopup">我要求职</a>
+                  <a href="#" @click.prevent="showHirePopup">我要招人</a>
                 </div>
               </div>
             </transition>
@@ -84,8 +84,8 @@
             </div>
             <transition name="slide-down">
               <ul class="mobile-submenu" v-if="mobileSubmenus.recruitment">
-                <li><router-link :to="{ name: 'service' }" @click="mobileMenuOpen = false">我要求职</router-link></li>
-                <li><router-link :to="{ name: 'hire' }" @click="mobileMenuOpen = false">我要招人</router-link></li>
+                <li><a href="#" @click.prevent="showJobSeekPopup(); mobileMenuOpen = false;">我要求职</a></li>
+                <li><a href="#" @click.prevent="showHirePopup(); mobileMenuOpen = false;">我要招人</a></li>
               </ul>
             </transition>
           </li>
@@ -120,12 +120,30 @@
         </ul>
       </div>
     </transition>
+
+    <!-- 弹窗组件 -->
+    <MessagePopup
+      title="功能开发中"
+      message="求职功能暂未开放，敬请期待！"
+      v-model:visible="jobSeekPopupVisible"
+    />
+    
+    <MessagePopup
+      title="功能开发中"
+      message="招聘功能暂未开放，敬请期待！"
+      v-model:visible="hirePopupVisible"
+    />
   </div>
 </template>
 
 <script>
+import MessagePopup from './MessagePopup.vue';
+
 export default {
   name: "Header",
+  components: {
+    MessagePopup
+  },
   data() {
     return {
       showRecruitmentDropdown: false,
@@ -136,7 +154,9 @@ export default {
         recruitment: false,
         about: false,
         ehr: false
-      }
+      },
+      jobSeekPopupVisible: false,
+      hirePopupVisible: false
     };
   },
   computed: {
@@ -167,6 +187,12 @@ export default {
     },
     toggleMobileSubmenu(menu) {
       this.mobileSubmenus[menu] = !this.mobileSubmenus[menu];
+    },
+    showJobSeekPopup() {
+      this.jobSeekPopupVisible = true;
+    },
+    showHirePopup() {
+      this.hirePopupVisible = true;
     }
   },
   watch: {

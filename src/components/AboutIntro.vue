@@ -1,109 +1,111 @@
 <template>
   <div class="about-intro">
-    <!-- 轮播图组件 -->
-    <div class="banner-carousel">
-      <div class="carousel-container" ref="carouselContainer">
-        <div 
-          class="carousel-item"
-          v-for="(image, index) in bannerImages"
-          :key="index"
-          :class="{ active: currentSlide === index }"
-        >
-          <img :src="image.src" :alt="image.alt" />
-        </div>
-        
-        <!-- 左右点击区域 -->
-        <div class="carousel-click-left" @click="prevSlide"></div>
-        <div class="carousel-click-right" @click="nextSlide"></div>
-        
-        <!-- 只保留指示器 -->
-        <div class="carousel-indicators">
-          <span
-            v-for="(image, index) in bannerImages" 
-            :key="index" 
+    <div class="main-content">
+      <div class="banner-carousel">
+        <div class="carousel-container" ref="carouselContainer">
+          <div 
+            class="carousel-item"
+            v-for="(image, index) in bannerImages"
+            :key="index"
             :class="{ active: currentSlide === index }"
-            @click="goToSlide(index)"
-          ></span>
+          >
+            <img :src="image.src" :alt="image.alt" />
+          </div>
+          
+          <!-- 左右点击区域 -->
+          <div class="carousel-click-left" @click="prevSlide"></div>
+          <div class="carousel-click-right" @click="nextSlide"></div>
+          
+          <!-- 只保留指示器 -->
+          <div class="carousel-indicators">
+            <span
+              v-for="(image, index) in bannerImages" 
+              :key="index" 
+              :class="{ active: currentSlide === index }"
+              @click="goToSlide(index)"
+            ></span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="container">
+        <h1>睿才简介</h1>
+        <div class="content">
+          <p>湖北睿才是一家专业的人力资源服务公司，与湖北省中小企业商会、湖北省职业经理人协会、荆门市新的社会阶层人士联谊会、荆门市人力资源管理师协会，佛山森普咨询（精益生产）深度合作，拥有经验丰富的国家高级企业人力资源管理师、高级企业管理咨询师、高级培训讲师、精益生产导师及优秀的职业经理人和HRD管理团队。</p>
+          <p>睿才是一家致力于提供全方位人力资源服务的专业机构，成立以来始终秉持"专业、高效、创新"的理念，为众多企业提供优质的人力资源解决方案。</p>
+          <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
+        </div>
+        
+        <div class="company-info">
+          <div class="row">
+            <div class="info-item col col-md-6 col-xs-12">
+              <div class="info-card">
+                <div class="icon">
+                  <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>我们的使命</h3>
+                <p>为企业提供专业、高效、创新的人力资源服务，成为企业人力资源管理的战略伙伴。</p>
+              </div>
+            </div>
+            <div class="info-item col col-md-6 col-xs-12">
+              <div class="info-card">
+                <div class="icon">
+                  <i class="fas fa-eye"></i>
+                </div>
+                <h3>我们的愿景</h3>
+                <p>打造中国领先的人力资源服务平台，推动中国人力资源行业的发展与变革。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="history">
+          <h2>发展历程</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="year">2020</div>
+              <div class="event">
+                <h4>公司成立</h4>
+                <p>湖北睿才于2020年在清河万达成立，当年即与格林美、东方海外物流等大型企业签订合作协议。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2021</div>
+              <div class="event">
+                <h4>分公司成立</h4>
+                <p>湖北睿才东宝分公司在东宝人力资源产业园招商成立，与航特装备、永创鑫、诗尼曼等企业提供服务。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2022</div>
+              <div class="event">
+                <h4>襄阳公司成立</h4>
+                <p>湖北睿才襄阳公司在襄阳南漳成立，抢占襄阳地区市场，发掘南漳县富余人力，计划与襄阳比亚迪达成服务合作。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2023</div>
+              <div class="event">
+                <h4>零工驿站项目</h4>
+                <p>湖北睿才东宝区零工驿站开始运营发掘区域零散劳动力解决零工就业，更好的服务企业。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="cooperation">
+          <h2>合作伙伴</h2>
+          <div class="partners">
+            <div class="partner-item">湖北省中小企业商会</div>
+            <div class="partner-item">湖北省职业经理人协会</div>
+            <div class="partner-item">荆门市新的社会阶层人士联谊会</div>
+            <div class="partner-item">荆门市人力资源管理师协会</div>
+            <div class="partner-item">佛山森普咨询（精益生产）</div>
+          </div>
         </div>
       </div>
     </div>
-    
-    <div class="container">
-      <h1>睿才简介</h1>
-      <div class="content">
-        <p>湖北睿才是一家专业的人力资源服务公司，与湖北省中小企业商会、湖北省职业经理人协会、荆门市新的社会阶层人士联谊会、荆门市人力资源管理师协会，佛山森普咨询（精益生产）深度合作，拥有经验丰富的国家高级企业人力资源管理师、高级企业管理咨询师、高级培训讲师、精益生产导师及优秀的职业经理人和HRD管理团队。</p>
-        <p>睿才是一家致力于提供全方位人力资源服务的专业机构，成立以来始终秉持"专业、高效、创新"的理念，为众多企业提供优质的人力资源解决方案。</p>
-        <p>我们的业务范围包括人才招聘、HR咨询、劳务派遣、人事外包等多个领域，通过整合各方资源，为客户创造最大化的价值。</p>
-      </div>
-      
-      <div class="company-info">
-        <div class="row">
-          <div class="info-item col col-md-6 col-xs-12">
-            <div class="info-card">
-              <div class="icon">
-                <i class="fas fa-bullseye"></i>
-              </div>
-              <h3>我们的使命</h3>
-              <p>为企业提供专业、高效、创新的人力资源服务，成为企业人力资源管理的战略伙伴。</p>
-            </div>
-          </div>
-          <div class="info-item col col-md-6 col-xs-12">
-            <div class="info-card">
-              <div class="icon">
-                <i class="fas fa-eye"></i>
-              </div>
-              <h3>我们的愿景</h3>
-              <p>打造中国领先的人力资源服务平台，推动中国人力资源行业的发展与变革。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="history">
-        <h2>发展历程</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="year">2020</div>
-            <div class="event">
-              <h4>公司成立</h4>
-              <p>湖北睿才于2020年在清河万达成立，当年即与格林美、东方海外物流等大型企业签订合作协议。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="year">2021</div>
-            <div class="event">
-              <h4>分公司成立</h4>
-              <p>湖北睿才东宝分公司在东宝人力资源产业园招商成立，与航特装备、永创鑫、诗尼曼等企业提供服务。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="year">2022</div>
-            <div class="event">
-              <h4>襄阳公司成立</h4>
-              <p>湖北睿才襄阳公司在襄阳南漳成立，抢占襄阳地区市场，发掘南漳县富余人力，计划与襄阳比亚迪达成服务合作。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="year">2023</div>
-            <div class="event">
-              <h4>零工驿站项目</h4>
-              <p>湖北睿才东宝区零工驿站开始运营发掘区域零散劳动力解决零工就业，更好的服务企业。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="cooperation">
-        <h2>合作伙伴</h2>
-        <div class="partners">
-          <div class="partner-item">湖北省中小企业商会</div>
-          <div class="partner-item">湖北省职业经理人协会</div>
-          <div class="partner-item">荆门市新的社会阶层人士联谊会</div>
-          <div class="partner-item">荆门市人力资源管理师协会</div>
-          <div class="partner-item">佛山森普咨询（精益生产）</div>
-        </div>
-      </div>
-    </div>
+    <Footer />
   </div>
 </template>
 
