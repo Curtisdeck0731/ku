@@ -600,6 +600,14 @@
             </div>
           </div>
         </section>
+        <div class="modal-overlay" v-if="showFeatureModal" @click="showFeatureModal = false">
+          <div class="modal-content" @click.stop>
+            <div class="success-icon">✓</div>
+            <h3>功能还在完善，敬请期待！</h3>
+            <p>该功能即将上线，敬请期待！</p>
+            <button @click="showFeatureModal = false">确定</button>
+          </div>
+        </div>
         <div class="modal-overlay" v-if="showSuccessModal" @click="showSuccessModal = false">
           <div class="modal-content" @click.stop>
             <div class="success-icon">✓</div>
@@ -629,25 +637,14 @@ export default {
         message: ''
       },
       showSuccessModal: false,
+      showFeatureModal: false, // 新增功能完善中弹窗
       activeTab: 'tab1'  // 默认激活第一个标签页
     }
   },
   methods: {
     submitForm() {
-      // 表单验证
-      if (!this.contactForm.company || !this.contactForm.name || !this.contactForm.phone || !this.contactForm.service) {
-        alert('请填写必填项!');
-        return;
-      }
-      
-      // 这里可以添加实际的API调用，将预约数据发送到后端
-      console.log('提交的预约数据:', this.contactForm);
-      
-      // 显示成功弹窗
-      this.showSuccessModal = true;
-      
-      // 清空表单
-      this.resetForm();
+      // 只弹出功能完善中弹窗
+      this.showFeatureModal = true;
     },
     resetForm() {
       this.contactForm = {
