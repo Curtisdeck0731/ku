@@ -4,12 +4,12 @@
       <div class="footer-left">
         <div class="footer-nav">
           <a href="/" :class="{active: isActive('home')}">网站首页</a>
-          <a href="/#recruitment" :class="{active: isActive('recruitment')}">睿才招聘网</a>
-          <a href="/#hr" :class="{active: isActive('hr')}">HR管理咨询</a>
-          <a href="/#ehr" :class="{active: isActive('ehr')}">e-HR</a>
-          <a href="/#headhunt" :class="{active: isActive('headhunt')}">猎头劳务</a>
-          <a href="/#ai" :class="{active: isActive('ai')}">睿才AI</a>
-          <a href="/#about" :class="{active: isActive('about')}">关于睿才</a>
+          <a href="/recruitment" :class="{active: isActive('recruitment')}">睿才招聘网</a>
+          <a href="/hr" :class="{active: isActive('hr')}">HR管理咨询</a>
+          <a href="/ehr" :class="{active: isActive('ehr')}">e-HR</a>
+          <a href="/headhunt" :class="{active: isActive('headhunt')}">猎头劳务</a>
+          <a href="/ai" :class="{active: isActive('ai')}">睿才AI</a>
+          <a href="/about-intro" :class="{active: isActive('about')}">关于睿才</a>
         </div>
         <div class="footer-divider"></div>
         <div class="footer-info-row">

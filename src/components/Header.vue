@@ -46,7 +46,7 @@
                 <div class="dropdown-bridge"></div>
                 <div class="dropdown-content">
                   <router-link :to="{ name: 'ehrIntro' }">eHR简介</router-link>
-                  <a href="http://www.rchrbp.com/" target="_blank">eHR系统</a>
+                  <a href="http://www.rcehr.cn/" target="_blank">eHR系统</a>
                 </div>
               </div>
             </transition>

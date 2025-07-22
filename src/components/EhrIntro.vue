@@ -75,7 +75,7 @@
         <div class="login-section">
           <h2>立即体验睿才eHR系统</h2>
           <p>欢迎联系我们获取更多信息或预约演示</p>
-          <a href="http://www.rchrbp.com/" target="_blank" class="login-button">登录系统</a>
+          <a href="http://www.rcehr.cn/" target="_blank" class="login-button">登录系统</a>
         </div>
       </div>
     </div>
