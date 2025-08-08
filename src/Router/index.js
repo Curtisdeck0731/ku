@@ -13,6 +13,7 @@ import ContactUs from '../components/ContactUs.vue'
 import JobSeek from '../components/JobSeek.vue'
 import JobList from '../components/JobList.vue'
 import JobDetail from '../components/JobDetail.vue'
+import NewsDetail from '../components/NewsDetail.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -28,6 +29,7 @@ const routes = [
   { path: '/job-seek', name: 'jobSeek', component: JobSeek },
   { path: '/job-list', name: 'jobList', component: JobList },
   { path: '/job-detail/:id', name: 'jobDetail', component: JobDetail },
+  { path: '/news-detail/:id', name: 'newsDetail', component: NewsDetail },
 ]
 
 const router = createRouter({

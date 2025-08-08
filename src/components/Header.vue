@@ -51,7 +51,7 @@
               </div>
             </transition>
           </li>
-          <li><router-link :to="{ name: 'contact' }">猎头劳务</router-link></li>
+          <li><router-link :to="{ name: 'contact' }">猎头服务</router-link></li>
           <li><router-link :to="{ name: 'ai' }">睿才AI</router-link></li>
           <li class="dropdown" 
               @mouseenter="showAboutDropdown = true" 

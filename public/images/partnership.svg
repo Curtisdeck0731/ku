@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#f5f5f5"/>
+  <rect x="100" y="50" width="600" height="300" fill="white" stroke="#ddd" stroke-width="1"/>
+  <circle cx="300" cy="200" r="40" fill="#1890ff"/>
+  <text x="300" y="205" text-anchor="middle" fill="white" font-family="Arial" font-size="20">企业</text>
+  <circle cx="500" cy="200" r="40" fill="#1890ff"/>
+  <text x="500" y="205" text-anchor="middle" fill="white" font-family="Arial" font-size="20">睿才</text>
+  <line x1="340" y1="200" x2="460" y2="200" stroke="#1890ff" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="400" y="270" text-anchor="middle" fill="#333" font-family="Arial" font-size="24">战略合作签约仪式</text>
+  <text x="400" y="310" text-anchor="middle" fill="#666" font-family="Arial" font-size="16">共创人力资源管理新未来</text>
+</svg>

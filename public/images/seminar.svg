@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#f5f5f5"/>
+  <rect x="100" y="50" width="600" height="300" fill="white" stroke="#ddd" stroke-width="1"/>
+  <circle cx="400" cy="150" r="50" fill="#1890ff"/>
+  <text x="400" y="155" text-anchor="middle" fill="white" font-family="Arial" font-size="30">HR</text>
+  <text x="400" y="230" text-anchor="middle" fill="#333" font-family="Arial" font-size="24">人力资源管理研讨会</text>
+  <text x="400" y="270" text-anchor="middle" fill="#666" font-family="Arial" font-size="16">2023年10月15日 · 荆门</text>
+</svg>

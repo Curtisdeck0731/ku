@@ -7,7 +7,7 @@
         <div class="news-content">
           <h3>{{ item.title }}</h3>
           <p>{{ item.summary }}</p>
-          <div class="news-more">查看详情</div>
+          <div class="news-more" @click="goToDetail(item.id)">查看详情</div>
         </div>
       </div>
     </div>
@@ -21,21 +21,29 @@ export default {
     return {
       newsList: [
         {
+          id: '1',
           title: '睿才2023年度人力资源管理研讨会成功举办',
           summary: '2023年10月15日，睿才在荆门举办了年度人力资源管理研讨会，来自各行业的HR专家齐聚一堂，共同探讨人力资源管理的未来趋势与挑战。',
           date: '2023-10-15'
         },
-        // {
-        //   title: '睿才推出全新AI智能招聘解决方案',
-        //   summary: '睿才正式推出AI智能招聘解决方案，通过人工智能技术优化招聘流程，提高招聘效率，降低企业招聘成本。',
-        //   date: '2023-09-28'
-        // },
-        // {
-        //   title: '睿才与多家知名企业达成战略合作',
-        //   summary: '近日，睿才与多家知名企业签署了战略合作协议，将在人才招聘、HR管理咨询等多个领域展开深度合作。',
-        //   date: '2023-08-12'
-        // }
+        {
+          id: '2',
+          title: '睿才推出全新AI智能招聘解决方案',
+          summary: '睿才正式推出AI智能招聘解决方案，通过人工智能技术优化招聘流程，提高招聘效率，降低企业招聘成本。',
+          date: '2023-09-28'
+        },
+        {
+          id: '3',
+          title: '睿才与多家知名企业达成战略合作',
+          summary: '近日，睿才与多家知名企业签署了战略合作协议，将在人才招聘、HR管理咨询等多个领域展开深度合作。',
+          date: '2023-08-12'
+        }
       ]
+    }
+  },
+  methods: {
+    goToDetail(id) {
+      this.$router.push({ name: 'newsDetail', params: { id } });
     }
   }
 }
@@ -100,4 +108,4 @@ export default {
 .news-more:hover {
   text-decoration: underline;
 }
-</style> 
+</style>

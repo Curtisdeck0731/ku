@@ -23,28 +23,29 @@
             <div class="service-card col col-md-6 col-xs-12">
               <a href="#" class="card" @click.prevent="showJobSeekPopup">
                 <div class="icon"><i class="fas fa-search"></i></div>
-                <h3>人才招聘</h3>
-                <p>精准匹配企业需求，为您筛选最合适的人才，提升招聘效率</p>
+                <h3>睿才招聘网</h3>
+                <p>企业招聘</p>
+                <p>人才求职</p>
               </a>
             </div>
             <div class="service-card col col-md-6 col-xs-12">
               <router-link :to="{ name: 'hr' }" class="card">
                 <div class="icon"><i class="fas fa-users"></i></div>
-                <h3>HR咨询</h3>
-                <p>提供专业HR管理咨询，优化企业人力资源结构，提升管理效率</p>
+                <h3>HR管理咨询</h3>
+                <p> 为企业提供人力资源管理诊断，HR全模块的设计及优化，以及落地管理辅导。</p>
               </router-link>
             </div>
             <div class="service-card col col-md-6 col-xs-12">
               <router-link :to="{ name: 'service' }" class="card">
                 <div class="icon"><i class="fas fa-handshake"></i></div>
                 <h3>劳务派遣</h3>
-                <p>为企业提供灵活用工解决方案，减轻HR管理压力，降低用工成本</p>
+                <p>为企业提供灵活用工解决方案，转移用工风险，降低用工成本</p>
               </router-link>
             </div>
             <div class="service-card col col-md-6 col-xs-12">
               <router-link :to="{ name: 'ehrIntro' }" class="card">
                 <div class="icon"><i class="fas fa-robot"></i></div>
-                <h3>数智e-HR系统</h3>
+                <h3>e-HR数智化管理系统</h3>
                 <p>结合人力资源管理变革，打造数智化HR管理平台，实现人力资源数字化转型</p>
               </router-link>
             </div>
