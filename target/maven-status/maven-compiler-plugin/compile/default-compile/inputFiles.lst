@@ -1,0 +1,12 @@
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/dto/ContactDTO.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/controller/AuthController.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/service/ContactService.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/DemoApplication.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/model/HrConsultation.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/model/HomeMessage.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/repository/HrConsultationRepository.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/dto/HrConsultationDTO.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/repository/HomeMessageRepository.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/repository/ContactMessageRepository.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/dto/ResponseResult.java
+/Users/fatchen/Downloads/project/user-auth-api/src/main/java/com/example/demo/model/ContactMessage.java
